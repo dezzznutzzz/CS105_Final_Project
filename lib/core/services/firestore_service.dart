@@ -11,6 +11,20 @@ class FirestoreService {
 
   final FirebaseFirestore _firestore;
 
+  /// Returns only locally cached profile data; it never waits for a network
+  /// request before the Profile screen can render its auth-backed fallback.
+  Future<Map<String, dynamic>?> getCachedUserProfile(String uid) async {
+    try {
+      final snapshot = await _firestore
+          .collection('users')
+          .doc(uid)
+          .get(const GetOptions(source: Source.cache));
+      return snapshot.data();
+    } on FirebaseException {
+      return null;
+    }
+  }
+
   Future<void> syncUserProfile(User user, {String? preferredFullName}) async {
     final profile = UserProfile.fromFirebaseUser(
       user,

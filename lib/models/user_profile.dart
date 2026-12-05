@@ -6,12 +6,26 @@ class UserProfile {
     required this.fullName,
     required this.email,
     required this.authProvider,
+    this.accountCreatedAt,
   });
 
   final String uid;
   final String fullName;
   final String email;
   final String authProvider;
+  final DateTime? accountCreatedAt;
+
+  UserProfile copyWith({
+    String? fullName,
+    String? email,
+    String? authProvider,
+  }) => UserProfile(
+    uid: uid,
+    fullName: fullName ?? this.fullName,
+    email: email ?? this.email,
+    authProvider: authProvider ?? this.authProvider,
+    accountCreatedAt: accountCreatedAt,
+  );
 
   factory UserProfile.fromFirebaseUser(User user, {String? preferredFullName}) {
     final email = user.email?.trim() ?? '';
@@ -38,6 +52,7 @@ class UserProfile {
       fullName: name.length > 100 ? name.substring(0, 100) : name,
       email: email,
       authProvider: providerIds.isEmpty ? 'password' : providerIds.join(','),
+      accountCreatedAt: user.metadata.creationTime,
     );
   }
 }

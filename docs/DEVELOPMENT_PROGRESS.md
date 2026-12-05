@@ -2,19 +2,18 @@
 
 ## Current phase
 
-Phase 5.1 — Premium UI/UX enhancement and animation.
+Phase 5.2 — Premium dashboard, profile, and navigation enhancement.
 
 ## Completed
 
-- Phases 1–4 remain in place: StressLens foundation, Firebase authentication, dashboard, and four-tab navigation.
-- Phase 5.1 adds the reduced-motion-aware animated intro, gradient native launch color, original locally drawn wellness artwork, redesigned login/signup surfaces, Google action on both auth screens, staggered entrance/loading transitions, enhanced dashboard cards, and refined Material 3 navigation styling.
-- Screenshot-guided refinement restored the original logo artwork dots, removed the raised form panel and login subtitle, and placed standalone login/signup headings above the direct form layout. Softer filled fields and teal-gradient Login/Sign up actions remain. Google is the only social provider; no Apple sign-in exists.
-- AuthGate now holds its completed intro frame instead of showing a loading spinner while Firebase resolves auth state, then transitions directly into the login/dashboard entrance. Whole-project formatting and analysis pass.
-- `dart format lib test` completed successfully; `flutter analyze` reports no issues.
-- Signup now has animated password requirement and confirmation-match feedback; the full-name hint is “John Doe”. Login and signup have oversized, partially cropped palette-colored background circles along the bottom. Formatting and analysis pass.
+- Phases 1–5.1 preserve the StressLens foundation, Firebase authentication, authentication UI/intro, dashboard/navigation foundations, and UI refinements.
+- Phase 5.2 improves Home, profile/account information, the confirmed logout flow, the four-tab navigation surface, and Assessment/History placeholders.
+- Profile renders Firebase Authentication details immediately, then optionally merges locally cached Firestore fields and creation time; no profile network request blocks display.
+- Navigation preserves visited tab state while lazily building other tabs and pausing inactive animations.
+- `dart format lib test` and `flutter analyze` pass for Phase 5.2.
 
 ## Owner actions / outstanding
 
-- Complete Firebase Console provider/rules actions from Phase 3 if still pending.
-- Owner physical Android visual and interaction review remains pending. No app launch, build, automated test, emulator/device check, Firebase Console change, or Git operation was performed for Phase 5.1.
-- The planned GitHub milestone is not marked complete.
+- Physical Android review remains with the project owner. No app launch, build, automated test, emulator/device check, Firebase Console change, or Git operation was performed for Phase 5.2.
+- Dashboard statistics and stored assessment history await later phases.
+- Phase 5.2 GitHub publication is not marked complete.

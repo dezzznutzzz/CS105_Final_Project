@@ -11,3 +11,11 @@
 - Removed decorative green artwork accents and prevented the auth-loading spinner from appearing between the intro and login/dashboard.
 - Restored the original illustration accents, moved auth headings outside any form panel, removed the login subtitle, and held the intro frame until Firebase auth state resolves.
 - Added animated signup password checks, confirmation-match feedback, oversized bottom background circles, and the “John Doe” name hint.
+# Changelog
+
+## Phase 5.2
+
+- Refined the dashboard hero, overview, recent-activity empty state, and wellness reminder.
+- Added a structured Profile screen with cached Firestore profile enrichment and Firebase Auth fallback.
+- Added account, security, About, and Privacy information sheets plus a separate confirmed sign-out sheet.
+- Added a floating rounded four-destination Material 3 navigation surface and refined Assessment/History placeholders.

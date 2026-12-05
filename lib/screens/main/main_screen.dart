@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_colors.dart';
 import '../../models/user_profile.dart';
 import '../assessment/assessment_screen.dart';
 import '../dashboard/dashboard_screen.dart';
@@ -18,54 +19,90 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
+  final Set<int> _visitedTabs = {0};
 
   UserProfile get _profile => UserProfile.fromFirebaseUser(widget.user);
 
   void _selectTab(int index) {
-    setState(() => _selectedIndex = index);
+    if (index == _selectedIndex) return;
+    setState(() {
+      _selectedIndex = index;
+      _visitedTabs.add(index);
+    });
   }
+
+  Widget _buildTab(int index, Widget child) => TickerMode(
+    enabled: _selectedIndex == index,
+    child: _visitedTabs.contains(index) ? child : const SizedBox.shrink(),
+  );
 
   @override
   Widget build(BuildContext context) {
     final screens = [
-      DashboardScreen(
-        profile: _profile,
-        onStartAssessment: () => _selectTab(1),
-        onOpenHistory: () => _selectTab(2),
-        onOpenProfile: () => _selectTab(3),
+      _buildTab(
+        0,
+        DashboardScreen(
+          profile: _profile,
+          onStartAssessment: () => _selectTab(1),
+          onOpenHistory: () => _selectTab(2),
+          onOpenProfile: () => _selectTab(3),
+        ),
       ),
-      const AssessmentScreen(),
-      HistoryScreen(onStartAssessment: () => _selectTab(1)),
-      ProfileScreen(profile: _profile),
+      _buildTab(1, const AssessmentScreen()),
+      _buildTab(2, HistoryScreen(onStartAssessment: () => _selectTab(1))),
+      _buildTab(3, ProfileScreen(profile: _profile)),
     ];
 
     return Scaffold(
       body: IndexedStack(index: _selectedIndex, children: screens),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedIndex,
-        onDestinationSelected: _selectTab,
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_rounded),
-            label: 'Home',
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(28),
+              border: Border.all(color: AppColors.mistBlue),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.primaryText.withValues(alpha: .08),
+                  blurRadius: 20,
+                  offset: const Offset(0, 5),
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(28),
+              child: NavigationBar(
+                selectedIndex: _selectedIndex,
+                onDestinationSelected: _selectTab,
+                destinations: const [
+                  NavigationDestination(
+                    icon: Icon(Icons.home_outlined),
+                    selectedIcon: Icon(Icons.home_rounded),
+                    label: 'Home',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.assignment_outlined),
+                    selectedIcon: Icon(Icons.assignment_rounded),
+                    label: 'Assess',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.history_outlined),
+                    selectedIcon: Icon(Icons.history_rounded),
+                    label: 'History',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.person_outline_rounded),
+                    selectedIcon: Icon(Icons.person_rounded),
+                    label: 'Profile',
+                  ),
+                ],
+              ),
+            ),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.assignment_outlined),
-            selectedIcon: Icon(Icons.assignment_rounded),
-            label: 'Assess',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.history_outlined),
-            selectedIcon: Icon(Icons.history_rounded),
-            label: 'History',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline_rounded),
-            selectedIcon: Icon(Icons.person_rounded),
-            label: 'Profile',
-          ),
-        ],
+        ),
       ),
     );
   }
