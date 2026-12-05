@@ -1,6 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/services/prediction/mock_prediction_service.dart';
+import '../../core/services/prediction/prediction_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/user_profile.dart';
 import '../assessment/assessment_screen.dart';
@@ -20,6 +22,7 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
   final Set<int> _visitedTabs = {0};
+  final PredictionService _predictionService = const MockPredictionService();
 
   UserProfile get _profile => UserProfile.fromFirebaseUser(widget.user);
 
@@ -48,7 +51,14 @@ class _MainScreenState extends State<MainScreen> {
           onOpenProfile: () => _selectTab(3),
         ),
       ),
-      _buildTab(1, const AssessmentScreen()),
+      _buildTab(
+        1,
+        AssessmentScreen(
+          predictionService: _predictionService,
+          isActive: _selectedIndex == 1,
+          onNavigateHome: () => _selectTab(0),
+        ),
+      ),
       _buildTab(2, HistoryScreen(onStartAssessment: () => _selectTab(1))),
       _buildTab(3, ProfileScreen(profile: _profile)),
     ];

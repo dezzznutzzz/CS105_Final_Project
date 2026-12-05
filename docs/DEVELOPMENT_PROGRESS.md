@@ -2,18 +2,19 @@
 
 ## Current phase
 
-Phase 5.2 — Premium dashboard, profile, and navigation enhancement.
+Phase 7 — Mock prediction service and results interface.
 
 ## Completed
 
-- Phases 1–5.1 preserve the StressLens foundation, Firebase authentication, authentication UI/intro, dashboard/navigation foundations, and UI refinements.
-- Phase 5.2 improves Home, profile/account information, the confirmed logout flow, the four-tab navigation surface, and Assessment/History placeholders.
-- Profile renders Firebase Authentication details immediately, then optionally merges locally cached Firestore fields and creation time; no profile network request blocks display.
-- Navigation preserves visited tab state while lazily building other tabs and pausing inactive animations.
-- `dart format lib test` and `flutter analyze` pass for Phase 5.2.
+- Phases 1–5.2 provide the foundation, authentication, Firebase setup, dashboard, profile, and navigation.
+- Phase 6 provides the five-step in-memory assessment, typed raw input, validation, review/edit flow, and nullable unknown values.
+- Phase 7 adds an injected mock prediction service, validated result model, and dedicated simulated-results interface; no result persistence is implemented.
+- The project owner reports external verification of the dataset in the ChatGPT project environment. The CSV is not local and Codex did not inspect it.
+- Phase 7 Dart formatting completed and Flutter analysis reported no issues.
 
 ## Owner actions / outstanding
 
-- Physical Android review remains with the project owner. No app launch, build, automated test, emulator/device check, Firebase Console change, or Git operation was performed for Phase 5.2.
-- Dashboard statistics and stored assessment history await later phases.
-- Phase 5.2 GitHub publication is not marked complete.
+- The project owner will perform physical Android review. No app launch, build, automated test, emulator/device check, Firebase Console change, or Git operation was performed for Phase 7.
+- ONNX inference, preprocessing, missing-value support, model explanations, and persistent history/analytics remain future work.
+- Phases 6 and 7 are planned for one GitHub milestone; it has not been published or marked complete.
+- The training team must confirm the final model contract and rating semantics before inference integration.

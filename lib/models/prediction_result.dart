@@ -1,0 +1,114 @@
+import 'assessment_input.dart';
+import 'prediction_factor.dart';
+import 'stress_level.dart';
+
+enum PredictionSource { mock, onnx }
+
+/// A prediction record suitable for future persistence, with demonstration
+/// distributions kept separate from real model probability distributions.
+class PredictionResult {
+  PredictionResult({
+    required this.stressLevel,
+    required this.input,
+    required this.completedAt,
+    required this.source,
+    required this.modelIdentifier,
+    required this.isSimulated,
+    this.probabilityDistribution,
+    this.simulatedClassDistribution,
+    this.confidence,
+    this.explanations = const [],
+  }) {
+    if (isSimulated != (source == PredictionSource.mock)) {
+      throw ArgumentError('Prediction source and simulation flag must agree.');
+    }
+    if (isSimulated && probabilityDistribution != null) {
+      throw ArgumentError(
+        'Simulated results cannot contain real probabilities.',
+      );
+    }
+    if (isSimulated && confidence != null) {
+      throw ArgumentError('Simulated results cannot contain model confidence.');
+    }
+    if (!isSimulated && simulatedClassDistribution != null) {
+      throw ArgumentError(
+        'Real results cannot contain simulated distributions.',
+      );
+    }
+    if (confidence != null &&
+        (!confidence!.isFinite || confidence! < 0 || confidence! > 1)) {
+      throw ArgumentError.value(confidence, 'confidence');
+    }
+    if (probabilityDistribution != null &&
+        !_isValidDistribution(probabilityDistribution!, stressLevel)) {
+      throw ArgumentError('Probability distribution is invalid.');
+    }
+    if (simulatedClassDistribution != null &&
+        !_isValidDistribution(simulatedClassDistribution!, stressLevel)) {
+      throw ArgumentError('Simulated class distribution is invalid.');
+    }
+  }
+
+  final StressLevel stressLevel;
+  final Map<StressLevel, double>? probabilityDistribution;
+  final Map<StressLevel, double>? simulatedClassDistribution;
+  final double? confidence;
+  final List<PredictionFactor> explanations;
+  final AssessmentInput input;
+  final DateTime completedAt;
+  final PredictionSource source;
+  final String modelIdentifier;
+  final bool isSimulated;
+
+  Map<StressLevel, double>? get displayDistribution =>
+      isSimulated ? simulatedClassDistribution : probabilityDistribution;
+
+  /// Storage-neutral record shape for a later history phase. No storage is
+  /// performed by this model or by the Phase 7 mock service.
+  Map<String, Object?> toRecordMap() => {
+    'stress_level': stressLevel.name,
+    'input': input.toRawFeatureMap(),
+    'completed_at': completedAt.toIso8601String(),
+    'source': source.name,
+    'model_identifier': modelIdentifier,
+    'is_simulated': isSimulated,
+    'probability_distribution': _serializeDistribution(probabilityDistribution),
+    'simulated_class_distribution': _serializeDistribution(
+      simulatedClassDistribution,
+    ),
+    'confidence': confidence,
+    'explanations': [
+      for (final factor in explanations)
+        {
+          'title': factor.title,
+          'observation': factor.observation,
+          'explanation': factor.explanation,
+        },
+    ],
+  };
+
+  Map<String, double>? _serializeDistribution(
+    Map<StressLevel, double>? distribution,
+  ) => distribution == null
+      ? null
+      : {for (final entry in distribution.entries) entry.key.name: entry.value};
+
+  static bool _isValidDistribution(
+    Map<StressLevel, double> distribution,
+    StressLevel predicted,
+  ) {
+    if (StressLevel.values.any((level) => !distribution.containsKey(level))) {
+      return false;
+    }
+    if (distribution.values.any((value) => !value.isFinite || value < 0)) {
+      return false;
+    }
+    final total = distribution.values.fold<double>(
+      0,
+      (sum, value) => sum + value,
+    );
+    if ((total - 1).abs() > 1e-9) return false;
+    final maximum = distribution.values.reduce((a, b) => a > b ? a : b);
+    return distribution[predicted] == maximum;
+  }
+}

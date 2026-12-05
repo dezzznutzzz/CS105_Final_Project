@@ -1,5 +1,12 @@
 ﻿# Changelog
 
+## Phase 7
+
+- Added replaceable prediction-service abstraction and deterministic, offline mock rules with validated simulated class distributions.
+- Connected assessment submission to the injected service and added a premium results screen with explicit demo labeling, class distribution, answer observations/summary, wellness guidance, and Home/new-assessment actions.
+- Added stale-request protection and kept results local and temporary. No model inference, persistence, tests, app launch, or device checks were performed.
+- Phases 6 and 7 are planned to be published together; publication remains pending owner-managed Git operations.
+
 ## Phase 5.1
 
 - Added a reduced-motion-aware animated StressLens intro and matching teal Android launch background.
@@ -12,6 +19,13 @@
 - Restored the original illustration accents, moved auth headings outside any form panel, removed the login subtitle, and held the intro frame until Firebase auth state resolves.
 - Added animated signup password checks, confirmation-match feedback, oversized bottom background circles, and the “John Doe” name hint.
 # Changelog
+
+## Phase 6
+
+- Replaced the Assessment placeholder with a five-step student wellness assessment and review flow.
+- Added a typed raw `AssessmentInput` model, dataset-key map serialization, centralized format/range validation, and explicit nullable heart-rate/exercise inputs.
+- Kept drafts in memory across navigation, added confirmed reset, and kept prediction, persistence, and external transmission out of scope.
+- Added dataset and Phase 6 documentation; formatting and Flutter analysis passed. No automated, device, or app-launch checks were run.
 
 ## Phase 5.2
 

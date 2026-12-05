@@ -14,3 +14,7 @@ Contributions below are recorded from the project owner's reports; no percentage
 ## AI-assisted development
 
 AI-authored implementation and assistance are disclosed in `docs/AI_USE_STATEMENT.md` and `docs/AI_PROMPT_LOG.md`. No contribution percentages are assigned.
+
+For Phase 6, AI authored the assessment data model, validation, five-step assessment UI/state flow, and related documentation. The project owner supplied the dataset specification and requirements; no manual implementation or physical-device testing is claimed for this phase.
+
+For Phase 7, AI authored the prediction result/classification models, service abstraction and deterministic mock implementation, assessment submission integration, result interface, and documentation. Phases 6 and 7 are intended for a combined publication milestone; the owner has not confirmed publication. No physical-device testing is claimed.
