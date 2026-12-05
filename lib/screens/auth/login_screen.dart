@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../core/routes/app_routes.dart';
 import '../../core/services/auth_service.dart';
-import '../../widgets/app_logo.dart';
+import '../../widgets/auth_hero.dart';
 import '../../widgets/auth_text_field.dart';
+import '../../widgets/auth_section_heading.dart';
+import '../../widgets/entrance_animation.dart';
 import '../../widgets/google_sign_in_button.dart';
 import '../../widgets/primary_button.dart';
+import '../../widgets/auth_bottom_decoration.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -37,10 +40,8 @@ class _LoginScreenState extends State<LoginScreen> {
     return null;
   }
 
-  String? _validatePassword(String? value) {
-    if (value == null || value.isEmpty) return 'Enter your password';
-    return null;
-  }
+  String? _validatePassword(String? value) =>
+      value == null || value.isEmpty ? 'Enter your password' : null;
 
   void _showMessage(String message) {
     ScaffoldMessenger.of(context)
@@ -60,9 +61,7 @@ class _LoginScreenState extends State<LoginScreen> {
     } on AuthFailure catch (error) {
       if (mounted) _showMessage(error.message);
     } catch (_) {
-      if (mounted) {
-        _showMessage('Something went wrong. Please try again.');
-      }
+      if (mounted) _showMessage('Something went wrong. Please try again.');
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -142,130 +141,165 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
     return Scaffold(
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: const EdgeInsets.all(24),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 440),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: constraints.maxHeight > 48
-                        ? constraints.maxHeight - 48
-                        : 0,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const AppLogo(),
-                      const SizedBox(height: 28),
-                      Text('Welcome back', style: textTheme.headlineSmall),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Sign in to continue supporting your well-being.',
-                        style: textTheme.bodyMedium,
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 24),
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(20),
-                          child: Form(
-                            key: _formKey,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                GoogleSignInButton(
-                                  isLoading: _isLoading,
-                                  onPressed: _continueWithGoogle,
-                                ),
-                                const Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 18),
-                                  child: Row(
-                                    children: [
-                                      Expanded(child: Divider()),
-                                      Padding(
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                        ),
-                                        child: Text('or continue with email'),
+      body: Stack(
+        children: [
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: MediaQuery.viewPaddingOf(context).bottom + 8,
+            child: const AuthBottomDecoration(),
+          ),
+          Column(
+            children: [
+              const AuthHero(),
+              Expanded(
+                child: SafeArea(
+                  top: false,
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => SingleChildScrollView(
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      padding: const EdgeInsets.fromLTRB(30, 14, 30, 30),
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 460),
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minHeight: constraints.maxHeight > 38
+                                  ? constraints.maxHeight - 38
+                                  : 0,
+                            ),
+                            child: Form(
+                              key: _formKey,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  const AuthSectionHeading(
+                                    title: 'Welcome Back',
+                                  ),
+                                  EntranceAnimation(
+                                    delay: const Duration(milliseconds: 80),
+                                    child: AuthTextField(
+                                      controller: _emailController,
+                                      label: 'Email address',
+                                      hintText: 'dezzryl.v@gmail.com',
+                                      prefixIcon: Icons.mail_outline_rounded,
+                                      keyboardType: TextInputType.emailAddress,
+                                      textInputAction: TextInputAction.next,
+                                      autofillHints: const [
+                                        AutofillHints.email,
+                                      ],
+                                      validator: _validateEmail,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 14),
+                                  EntranceAnimation(
+                                    delay: const Duration(milliseconds: 150),
+                                    child: AuthTextField(
+                                      controller: _passwordController,
+                                      label: 'Password',
+                                      hintText: 'admin123',
+                                      prefixIcon: Icons.lock_outline_rounded,
+                                      textInputAction: TextInputAction.done,
+                                      autofillHints: const [
+                                        AutofillHints.password,
+                                      ],
+                                      obscureText: !_passwordVisible,
+                                      onToggleObscure: () => setState(
+                                        () => _passwordVisible =
+                                            !_passwordVisible,
                                       ),
-                                      Expanded(child: Divider()),
-                                    ],
+                                      onFieldSubmitted: (_) => _submit(),
+                                      validator: _validatePassword,
+                                    ),
                                   ),
-                                ),
-                                AuthTextField(
-                                  controller: _emailController,
-                                  label: 'Email address',
-                                  prefixIcon: Icons.email_outlined,
-                                  keyboardType: TextInputType.emailAddress,
-                                  textInputAction: TextInputAction.next,
-                                  autofillHints: const [AutofillHints.email],
-                                  validator: _validateEmail,
-                                ),
-                                const SizedBox(height: 16),
-                                AuthTextField(
-                                  controller: _passwordController,
-                                  label: 'Password',
-                                  prefixIcon: Icons.lock_outline_rounded,
-                                  textInputAction: TextInputAction.done,
-                                  autofillHints: const [AutofillHints.password],
-                                  obscureText: !_passwordVisible,
-                                  onToggleObscure: () => setState(
-                                    () => _passwordVisible = !_passwordVisible,
+                                  Align(
+                                    alignment: Alignment.centerRight,
+                                    child: TextButton(
+                                      onPressed: _isLoading
+                                          ? null
+                                          : _forgotPassword,
+                                      child: const Text('Forgot password?'),
+                                    ),
                                   ),
-                                  onFieldSubmitted: (_) => _submit(),
-                                  validator: _validatePassword,
-                                ),
-                                Align(
-                                  alignment: Alignment.centerRight,
-                                  child: TextButton(
-                                    onPressed: _isLoading
-                                        ? null
-                                        : _forgotPassword,
-                                    child: const Text('Forgot password?'),
+                                  EntranceAnimation(
+                                    delay: const Duration(milliseconds: 220),
+                                    child: PrimaryButton(
+                                      isLoading: _isLoading,
+                                      label: 'Login',
+                                      onPressed: _submit,
+                                    ),
                                   ),
-                                ),
-                                PrimaryButton(
-                                  label: 'Sign in',
-                                  icon: Icons.arrow_forward_rounded,
-                                  isLoading: _isLoading,
-                                  onPressed: _submit,
-                                ),
-                              ],
+                                  const Padding(
+                                    padding: EdgeInsets.symmetric(vertical: 18),
+                                    child: _AuthDivider(),
+                                  ),
+                                  EntranceAnimation(
+                                    delay: const Duration(milliseconds: 290),
+                                    child: GoogleSignInButton(
+                                      isLoading: _isLoading,
+                                      onPressed: _continueWithGoogle,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  EntranceAnimation(
+                                    delay: const Duration(milliseconds: 350),
+                                    child: Wrap(
+                                      alignment: WrapAlignment.center,
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
+                                      children: [
+                                        Text(
+                                          'New to StressLens? ',
+                                          style: Theme.of(
+                                            context,
+                                          ).textTheme.bodyMedium,
+                                        ),
+                                        TextButton(
+                                          onPressed: () => Navigator.pushNamed(
+                                            context,
+                                            AppRoutes.signup,
+                                          ),
+                                          child: const Text('Create account'),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 16),
-                      Wrap(
-                        alignment: WrapAlignment.center,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          Text(
-                            'New to StressLens? ',
-                            style: textTheme.bodyMedium,
-                          ),
-                          TextButton(
-                            onPressed: () =>
-                                Navigator.pushNamed(context, AppRoutes.signup),
-                            child: const Text('Create account'),
-                          ),
-                        ],
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
+            ],
           ),
-        ),
+        ],
       ),
     );
   }
+}
+
+class _AuthDivider extends StatelessWidget {
+  const _AuthDivider();
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      const Expanded(child: Divider()),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Text(
+          'or continue with',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ),
+      const Expanded(child: Divider()),
+    ],
+  );
 }

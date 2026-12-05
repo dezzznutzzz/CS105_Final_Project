@@ -10,24 +10,40 @@ class RecentAssessments extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(22),
-        child: Column(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        child: Row(
           children: [
-            Icon(Icons.inbox_outlined, size: 34, color: colors.primary),
-            const SizedBox(height: 10),
-            Text(
-              'No assessments yet',
-              style: Theme.of(context).textTheme.titleMedium,
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: colors.secondaryContainer,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.event_note_rounded, color: colors.primary),
             ),
-            const SizedBox(height: 4),
-            Text(
-              'Your completed check-ins will appear here.',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium,
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'No assessments yet',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    'Your check-ins will appear here.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
             ),
-            TextButton(
+            IconButton(
+              tooltip: 'View history',
               onPressed: onViewHistory,
-              child: const Text('View history'),
+              icon: const Icon(Icons.arrow_forward_rounded),
+              color: colors.primary,
             ),
           ],
         ),

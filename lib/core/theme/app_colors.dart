@@ -6,6 +6,7 @@ abstract final class AppColors {
   static const background = Color(0xFFF5F9F8);
   static const primaryText = Color(0xFF203D40);
   static const mistBlue = Color(0xFFDCEBEF);
+  static const fieldBackground = Color(0xFFF4F8F6);
 
   // Reserved for labeled future stress prediction results.
   static const lowStress = Color(0xFF32865B);

@@ -7,8 +7,9 @@ Contributions below are recorded from the project owner's reports; no percentage
 - Created the Flutter mobile application project and coordinated its development.
 - Created the Firebase project and registered the Android app (`com.example.final_project`).
 - Generated the Android SHA fingerprints and completed Firebase Console setup reported to date, including creating Firestore in Test Mode.
+- Selected and provided the visual design reference and direction for the Phase 5.1 wellness UI enhancement.
 - Created/managed the existing public GitHub repository; no Git commands were run during this development session.
-- Coordinated AI-assisted development and will perform physical Android testing when ready.
+- Coordinates AI-assisted development and will perform physical Android testing when ready.
 
 ## AI-assisted development
 

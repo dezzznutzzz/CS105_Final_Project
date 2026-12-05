@@ -7,7 +7,7 @@ class WellnessReminder extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         color: colors.secondaryContainer,
         borderRadius: BorderRadius.circular(18),
@@ -15,14 +15,18 @@ class WellnessReminder extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            Icons.tips_and_updates_outlined,
-            color: colors.onSecondaryContainer,
+          Container(
+            padding: const EdgeInsets.all(9),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: .65),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(Icons.spa_outlined, color: colors.onSecondaryContainer),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              'A short pause between study sessions can give you space to reset and refocus.',
+              'A short pause between study sessions can help you reset and refocus.',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: colors.onSecondaryContainer,
               ),

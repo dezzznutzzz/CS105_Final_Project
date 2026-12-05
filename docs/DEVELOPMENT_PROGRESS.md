@@ -2,16 +2,19 @@
 
 ## Current phase
 
-Phase 4 — Dashboard and main navigation.
+Phase 5.1 — Premium UI/UX enhancement and animation.
 
 ## Completed
 
-- Phase 1 foundation and authentication GUI, Phase 2 Firebase configuration, and Phase 3 functional authentication are preserved.
-- Phase 4 adds authenticated Home, Assess, History, and Profile tabs. Home contains a student wellness dashboard and honest empty/unavailable values. Assess and History remain placeholders. Profile retains account details and sign-out.
-- `dart format lib test` and `flutter analyze` pass for Phase 4.
+- Phases 1–4 remain in place: StressLens foundation, Firebase authentication, dashboard, and four-tab navigation.
+- Phase 5.1 adds the reduced-motion-aware animated intro, gradient native launch color, original locally drawn wellness artwork, redesigned login/signup surfaces, Google action on both auth screens, staggered entrance/loading transitions, enhanced dashboard cards, and refined Material 3 navigation styling.
+- Screenshot-guided refinement restored the original logo artwork dots, removed the raised form panel and login subtitle, and placed standalone login/signup headings above the direct form layout. Softer filled fields and teal-gradient Login/Sign up actions remain. Google is the only social provider; no Apple sign-in exists.
+- AuthGate now holds its completed intro frame instead of showing a loading spinner while Firebase resolves auth state, then transitions directly into the login/dashboard entrance. Whole-project formatting and analysis pass.
+- `dart format lib test` completed successfully; `flutter analyze` reports no issues.
+- Signup now has animated password requirement and confirmation-match feedback; the full-name hint is “John Doe”. Login and signup have oversized, partially cropped palette-colored background circles along the bottom. Formatting and analysis pass.
 
 ## Owner actions / outstanding
 
-- Enable Email/Password and Google providers in Firebase Console if not already enabled.
-- Publish `firestore.rules`; Firestore was previously reported in Test Mode.
-- Owner physical-phone testing remains pending. No app launch, emulator/device check, automated test, Firebase Console change, or Git operation was performed in Phase 4.
+- Complete Firebase Console provider/rules actions from Phase 3 if still pending.
+- Owner physical Android visual and interaction review remains pending. No app launch, build, automated test, emulator/device check, Firebase Console change, or Git operation was performed for Phase 5.1.
+- The planned GitHub milestone is not marked complete.
