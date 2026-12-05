@@ -20,6 +20,13 @@
 - Added animated signup password checks, confirmation-match feedback, oversized bottom background circles, and the “John Doe” name hint.
 # Changelog
 
+## Phase 8
+
+- Added local-first, UID-scoped SQLite assessment history with schema versioning, per-user cloud-sync preferences, stable record IDs, and deletion tombstones.
+- Added opt-in Firestore synchronization with bounded retry, remote restore, conflict handling, lifecycle/manual sync, and local/cloud status feedback. Local rules remain unpublished pending owner action.
+- Connected assessment results, dashboard summaries, history details/deletion, filters, and separate categorical demo/model analytics.
+- Added Phase 8 architecture, privacy, Firebase setup, progress, and AI-use records. Formatting and Flutter analysis passed; no tests, build, launch, device checks, Firebase Console changes, or Git operations were performed.
+
 ## Phase 6
 
 - Replaced the Assessment placeholder with a five-step student wellness assessment and review flow.

@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/constants/assessment_constants.dart';
+import '../../core/repositories/assessment_repository.dart';
 import '../../core/services/prediction/prediction_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/validators/assessment_validator.dart';
 import '../../models/assessment_input.dart';
+import '../../models/assessment_record.dart';
+import '../../models/assessment_sync_status.dart';
 import '../../models/prediction_result.dart';
 import '../../widgets/primary_button.dart';
 import '../../widgets/wellness_illustration.dart';
@@ -15,11 +18,15 @@ class AssessmentScreen extends StatefulWidget {
   const AssessmentScreen({
     super.key,
     required this.predictionService,
+    required this.assessmentRepository,
+    required this.userId,
     required this.onNavigateHome,
     required this.isActive,
   });
 
   final PredictionService predictionService;
+  final AssessmentRepository assessmentRepository;
+  final String userId;
   final VoidCallback onNavigateHome;
   final bool isActive;
 
@@ -332,11 +339,31 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
     }
 
     if (!mounted || request != _requestGeneration || !widget.isActive) return;
+    AssessmentRecord? record;
+    var saveFailed = false;
+    try {
+      record = await widget.assessmentRepository.createCompletedRecord(
+        widget.userId,
+        result,
+      );
+      record = await widget.assessmentRepository.saveCompletedRecord(record);
+    } catch (_) {
+      saveFailed = true;
+      record ??= AssessmentRecord.create(
+        userId: widget.userId,
+        prediction: result,
+        syncStatus: AssessmentSyncStatus.localOnly,
+      );
+    }
+    if (!mounted || request != _requestGeneration || !widget.isActive) return;
     setState(() => _isSubmitting = false);
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
         builder: (_) => AssessmentResultScreen(
           result: result,
+          record: record,
+          repository: widget.assessmentRepository,
+          initialSaveFailed: saveFailed,
           onBackHome: () {
             widget.onNavigateHome();
             Navigator.of(context).pop();

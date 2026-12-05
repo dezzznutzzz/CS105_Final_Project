@@ -48,3 +48,10 @@ If a Flutter command remains stuck, run `flutter doctor -v` and share the last p
 Phase 2 configuration verification: `dart format lib` passed (11 files, 0 changed); `flutter analyze` passed. `:app:processDebugGoogleServices` succeeded and processed the matching JSON. Full `flutter build apk --debug` was stopped after over 150 seconds without further output. Gradle emitted existing AGP 9/Kotlin compatibility deprecation warnings. No app launch or device checks were performed.
 
 Phase 3: `dart format lib test` passed (18 files); `flutter analyze` passed. No automated tests, Android build, app launch, or device tests were run. Firestore rules require owner publication in Firebase Console.
+
+## Phase 8 verification
+
+- `dart format lib`: passed; no unformatted Dart files remain.
+- `flutter analyze`: passed with no issues.
+- Automated tests, build, app launch, emulator/device checks, Firebase rules deployment, and Git operations were not performed. Android behavior and Firestore sync remain for owner verification after publishing `firestore.rules`.
+- Recommended owner acceptance: create records offline and verify local save; verify UID separation across sign-out/sign-in; opt in and publish rules, then check pending/synced status; test disabling sync, retry, deletion/tombstone retry, filtering/charts, and dashboard totals on Android.

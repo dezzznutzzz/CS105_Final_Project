@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/repositories/assessment_repository.dart';
+import '../../models/assessment_record.dart';
 import '../../models/assessment_input.dart';
+import '../../models/assessment_sync_status.dart';
 import '../../models/prediction_factor.dart';
 import '../../models/stress_level.dart';
 import '../entrance_animation.dart';
@@ -46,6 +51,180 @@ class DemoModeBanner extends StatelessWidget {
       ],
     ),
   );
+}
+
+class AssessmentPersistenceCard extends StatefulWidget {
+  const AssessmentPersistenceCard({
+    super.key,
+    required this.record,
+    required this.repository,
+    this.initialSaveFailed = false,
+  });
+
+  final AssessmentRecord record;
+  final AssessmentRepository repository;
+  final bool initialSaveFailed;
+
+  @override
+  State<AssessmentPersistenceCard> createState() =>
+      _AssessmentPersistenceCardState();
+}
+
+class _AssessmentPersistenceCardState extends State<AssessmentPersistenceCard> {
+  late AssessmentRecord _record = widget.record;
+  late bool _saveFailed = widget.initialSaveFailed;
+  bool _syncFailed = false;
+  bool _syncEnabled = false;
+  bool _working = false;
+  StreamSubscription<String>? _subscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _subscription = widget.repository
+        .watchChanges(widget.record.userId)
+        .listen((_) => _refresh());
+    _refresh();
+    if (!_saveFailed) _syncIfEnabled();
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _refresh() async {
+    try {
+      final values = await Future.wait<Object?>([
+        widget.repository.getRecord(
+          widget.record.userId,
+          widget.record.assessmentId,
+        ),
+        widget.repository.getCloudSyncEnabled(widget.record.userId),
+      ]);
+      if (!mounted) return;
+      setState(() {
+        _record = (values[0] as AssessmentRecord?) ?? _record;
+        _syncEnabled = values[1] as bool;
+      });
+    } catch (_) {
+      // Keep the result available even if the local store needs attention.
+    }
+  }
+
+  Future<void> _syncIfEnabled() async {
+    try {
+      if (await widget.repository.getCloudSyncEnabled(widget.record.userId)) {
+        final report = await widget.repository.syncPending(
+          widget.record.userId,
+        );
+        if (mounted) setState(() => _syncFailed = !report.succeeded);
+      }
+    } catch (_) {
+      if (mounted) setState(() => _syncFailed = true);
+    }
+  }
+
+  Future<void> _retry() async {
+    if (_working) return;
+    setState(() => _working = true);
+    if (_saveFailed) {
+      try {
+        _record = await widget.repository.saveCompletedRecord(_record);
+        _saveFailed = false;
+      } catch (_) {
+        if (mounted) setState(() => _working = false);
+        return;
+      }
+    }
+    try {
+      _syncEnabled = await widget.repository.getCloudSyncEnabled(
+        widget.record.userId,
+      );
+      if (_syncEnabled) {
+        final report = await widget.repository.syncPending(
+          widget.record.userId,
+        );
+        _syncFailed = !report.succeeded;
+      }
+      await _refresh();
+    } catch (_) {
+      _syncFailed = true;
+    }
+    if (mounted) setState(() => _working = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final savedText = _saveFailed
+        ? 'Unable to save — retry'
+        : _record.syncStatus.label;
+    final message = _saveFailed
+        ? 'The result is still open, but it was not saved to this device.'
+        : switch (_record.syncStatus) {
+            AssessmentSyncStatus.localOnly =>
+              'Your history is stored on this device. Optional cloud sync is off.',
+            AssessmentSyncStatus.pendingUpload =>
+              _syncFailed
+                  ? 'The local copy is safe. Cloud sync is pending; check your connection and published Firestore rules.'
+                  : 'The local copy is safe and waiting for your private account sync.',
+            AssessmentSyncStatus.synced =>
+              'This assessment is available in your private account and on this device.',
+            AssessmentSyncStatus.pendingDelete =>
+              'Deletion is queued and will be retried.',
+          };
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(
+              _saveFailed
+                  ? Icons.error_outline_rounded
+                  : _record.syncStatus == AssessmentSyncStatus.synced
+                  ? Icons.cloud_done_outlined
+                  : Icons.cloud_sync_outlined,
+              color: _saveFailed
+                  ? Theme.of(context).colorScheme.error
+                  : AppColors.primary,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    savedText,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(message, style: Theme.of(context).textTheme.bodySmall),
+                  if (_saveFailed ||
+                      (_syncEnabled &&
+                          _record.syncStatus ==
+                              AssessmentSyncStatus.pendingUpload)) ...[
+                    const SizedBox(height: 8),
+                    TextButton.icon(
+                      onPressed: _working ? null : _retry,
+                      icon: _working
+                          ? const SizedBox.square(
+                              dimension: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.refresh_rounded, size: 17),
+                      label: Text(_saveFailed ? 'Retry save' : 'Sync now'),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class StressClassificationCard extends StatelessWidget {
@@ -525,11 +704,13 @@ class ResultActionButtons extends StatelessWidget {
   const ResultActionButtons({
     super.key,
     required this.onBackHome,
-    required this.onTakeAnother,
+    this.onTakeAnother,
+    this.backActionLabel = 'Back to Home',
   });
 
   final VoidCallback onBackHome;
-  final VoidCallback onTakeAnother;
+  final VoidCallback? onTakeAnother;
+  final String backActionLabel;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -537,8 +718,12 @@ class ResultActionButtons extends StatelessWidget {
     children: [
       FilledButton.icon(
         onPressed: onBackHome,
-        icon: const Icon(Icons.home_outlined),
-        label: const Text('Back to Home'),
+        icon: Icon(
+          backActionLabel == 'Back to Home'
+              ? Icons.home_outlined
+              : Icons.arrow_back_rounded,
+        ),
+        label: Text(backActionLabel),
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(54),
           shape: RoundedRectangleBorder(
@@ -546,18 +731,20 @@ class ResultActionButtons extends StatelessWidget {
           ),
         ),
       ),
-      const SizedBox(height: 10),
-      OutlinedButton.icon(
-        onPressed: onTakeAnother,
-        icon: const Icon(Icons.refresh_rounded),
-        label: const Text('Take another assessment'),
-        style: OutlinedButton.styleFrom(
-          minimumSize: const Size.fromHeight(52),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(17),
+      if (onTakeAnother != null) ...[
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          onPressed: onTakeAnother,
+          icon: const Icon(Icons.refresh_rounded),
+          label: const Text('Take another assessment'),
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size.fromHeight(52),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(17),
+            ),
           ),
         ),
-      ),
+      ],
     ],
   );
 }

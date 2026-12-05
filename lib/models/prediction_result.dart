@@ -60,6 +60,36 @@ class PredictionResult {
   final String modelIdentifier;
   final bool isSimulated;
 
+  factory PredictionResult.fromRecordMap(Map<String, dynamic> map) {
+    final inputMap = Map<String, dynamic>.from(map['input'] as Map);
+    final factors = (map['explanations'] as List<dynamic>? ?? const [])
+        .map((item) => Map<String, dynamic>.from(item as Map))
+        .map(
+          (item) => PredictionFactor(
+            title: item['title'] as String,
+            observation: item['observation'] as String,
+            explanation: item['explanation'] as String?,
+          ),
+        )
+        .toList(growable: false);
+    return PredictionResult(
+      stressLevel: StressLevel.values.byName(map['stress_level'] as String),
+      input: AssessmentInput.fromRawFeatureMap(inputMap),
+      completedAt: DateTime.parse(map['completed_at'] as String).toUtc(),
+      source: PredictionSource.values.byName(map['source'] as String),
+      modelIdentifier: map['model_identifier'] as String,
+      isSimulated: map['is_simulated'] as bool,
+      probabilityDistribution: _parseDistribution(
+        map['probability_distribution'],
+      ),
+      simulatedClassDistribution: _parseDistribution(
+        map['simulated_class_distribution'],
+      ),
+      confidence: (map['confidence'] as num?)?.toDouble(),
+      explanations: factors,
+    );
+  }
+
   Map<StressLevel, double>? get displayDistribution =>
       isSimulated ? simulatedClassDistribution : probabilityDistribution;
 
@@ -68,7 +98,7 @@ class PredictionResult {
   Map<String, Object?> toRecordMap() => {
     'stress_level': stressLevel.name,
     'input': input.toRawFeatureMap(),
-    'completed_at': completedAt.toIso8601String(),
+    'completed_at': completedAt.toUtc().toIso8601String(),
     'source': source.name,
     'model_identifier': modelIdentifier,
     'is_simulated': isSimulated,
@@ -92,6 +122,15 @@ class PredictionResult {
   ) => distribution == null
       ? null
       : {for (final entry in distribution.entries) entry.key.name: entry.value};
+
+  static Map<StressLevel, double>? _parseDistribution(Object? value) {
+    if (value == null) return null;
+    final map = Map<String, dynamic>.from(value as Map);
+    return {
+      for (final entry in map.entries)
+        StressLevel.values.byName(entry.key): (entry.value as num).toDouble(),
+    };
+  }
 
   static bool _isValidDistribution(
     Map<StressLevel, double> distribution,

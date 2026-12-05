@@ -9,7 +9,7 @@
 5. **Phase 5 — First GitHub commit and push.** The project owner performs this after authentication and the initial dashboard are implemented.
 6. **Phase 6 — Student stress assessment.**
 7. **Phase 7 — Mock prediction and results.**
-8. **Phase 8 — History and analytics.**
+8. **Phase 8 — Offline assessment history, cloud synchronization, and analytics.** In implementation; acceptance pending owner review and Firestore rules publication.
 9. **Phase 9 — Additional application features.**
 10. **Phase 10 — Actual ONNX model integration.**
 11. **Phase 11 — Final testing and APK deployment.**

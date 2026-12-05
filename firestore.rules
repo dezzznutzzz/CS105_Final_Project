@@ -40,6 +40,120 @@ service cloud.firestore {
         && data.lastLoginAt is timestamp;
     }
 
+    function hasValidAssessment(data, uid, assessmentId) {
+      return data.keys().hasAll([
+          'uid',
+          'assessmentId',
+          'schemaVersion',
+          'record',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'assessmentId',
+          'schemaVersion',
+          'record',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid == uid
+        && data.assessmentId == assessmentId
+        && data.schemaVersion == 1
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.record is map
+        && data.record.keys().hasAll([
+          'stress_level',
+          'input',
+          'completed_at',
+          'source',
+          'model_identifier',
+          'is_simulated',
+          'probability_distribution',
+          'simulated_class_distribution',
+          'confidence',
+          'explanations'
+        ])
+        && data.record.keys().hasOnly([
+          'stress_level',
+          'input',
+          'completed_at',
+          'source',
+          'model_identifier',
+          'is_simulated',
+          'probability_distribution',
+          'simulated_class_distribution',
+          'confidence',
+          'explanations'
+        ])
+        && data.record.stress_level in ['low', 'moderate', 'high']
+        && data.record.completed_at is string
+        && data.record.source in ['mock', 'onnx']
+        && data.record.model_identifier is string
+        && data.record.model_identifier.size() > 0
+        && data.record.model_identifier.size() <= 120
+        && data.record.is_simulated is bool
+        && (data.record.confidence == null
+          || data.record.confidence is number)
+        && (data.record.probability_distribution == null
+          || data.record.probability_distribution is map)
+        && (data.record.simulated_class_distribution == null
+          || data.record.simulated_class_distribution is map)
+        && ((data.record.is_simulated
+              && data.record.source == 'mock'
+              && data.record.confidence == null
+              && data.record.probability_distribution == null
+              && data.record.simulated_class_distribution is map)
+          || (!data.record.is_simulated
+              && data.record.source == 'onnx'
+              && data.record.simulated_class_distribution == null))
+        && data.record.explanations is list
+        && data.record.input is map
+        && data.record.input.keys().hasAll([
+          'age',
+          'sex',
+          'units_enrolled',
+          'current_gwa',
+          'sleep_hours',
+          'resting_heart_rate',
+          'daily_screen_time_hrs',
+          'weekly_exercise_min',
+          'deadlines_this_week',
+          'caffeine_cups_per_day',
+          'social_support_1to5',
+          'financial_worry_1to5'
+        ])
+        && data.record.input.keys().hasOnly([
+          'age',
+          'sex',
+          'units_enrolled',
+          'current_gwa',
+          'sleep_hours',
+          'resting_heart_rate',
+          'daily_screen_time_hrs',
+          'weekly_exercise_min',
+          'deadlines_this_week',
+          'caffeine_cups_per_day',
+          'social_support_1to5',
+          'financial_worry_1to5'
+        ])
+        && data.record.input.age is int
+        && data.record.input.sex in ['Male', 'Female']
+        && data.record.input.units_enrolled is int
+        && data.record.input.current_gwa is number
+        && data.record.input.sleep_hours is number
+        && (data.record.input.resting_heart_rate == null
+          || data.record.input.resting_heart_rate is int)
+        && data.record.input.daily_screen_time_hrs is number
+        && (data.record.input.weekly_exercise_min == null
+          || data.record.input.weekly_exercise_min is number)
+        && data.record.input.deadlines_this_week is int
+        && data.record.input.caffeine_cups_per_day is int
+        && data.record.input.social_support_1to5 is int
+        && data.record.input.financial_worry_1to5 is int;
+    }
+
     match /users/{uid} {
       allow read: if isOwner(uid);
       allow create: if isOwner(uid)
@@ -61,6 +175,21 @@ service cloud.firestore {
           'lastLoginAt'
         ]);
       allow delete: if false;
+
+      match /assessments/{assessmentId} {
+        allow get, list: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && hasValidAssessment(request.resource.data, uid, assessmentId)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+        // Completed assessment records are immutable. Clients may only delete
+        // their own document; no client can reassign ownership or edit history.
+        allow update: if false;
+        allow delete: if isOwner(uid)
+          && (!exists(/databases/$(database)/documents/users/$(uid)/assessments/$(assessmentId))
+            || (resource.data.uid == uid
+              && resource.data.assessmentId == assessmentId));
+      }
     }
 
     match /{document=**} {

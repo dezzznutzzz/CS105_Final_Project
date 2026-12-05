@@ -18,3 +18,5 @@ AI-authored implementation and assistance are disclosed in `docs/AI_USE_STATEMEN
 For Phase 6, AI authored the assessment data model, validation, five-step assessment UI/state flow, and related documentation. The project owner supplied the dataset specification and requirements; no manual implementation or physical-device testing is claimed for this phase.
 
 For Phase 7, AI authored the prediction result/classification models, service abstraction and deterministic mock implementation, assessment submission integration, result interface, and documentation. Phases 6 and 7 are intended for a combined publication milestone; the owner has not confirmed publication. No physical-device testing is claimed.
+
+For Phase 8, AI authored SQLite persistence, assessment repository/cloud synchronization behavior, History and analytics screens/components, dashboard history integration, Firestore rule changes, and documentation. The owner supplied requirements and will publish Firestore rules and perform physical Android verification. No owner-authored Phase 8 code or testing is claimed here.

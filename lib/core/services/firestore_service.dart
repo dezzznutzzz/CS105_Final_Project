@@ -1,15 +1,77 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../../models/assessment_record.dart';
 import '../../models/user_profile.dart';
 
 class FirestoreService {
-  FirestoreService({FirebaseFirestore? firestore})
-    : _firestore = firestore ?? FirebaseFirestore.instance;
+  FirestoreService({FirebaseFirestore? firestore, FirebaseAuth? auth})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _auth = auth ?? FirebaseAuth.instance;
 
   static final instance = FirestoreService();
 
   final FirebaseFirestore _firestore;
+  final FirebaseAuth _auth;
+
+  String? get signedInUserId => _auth.currentUser?.uid;
+
+  CollectionReference<Map<String, dynamic>> _assessmentCollection(String uid) {
+    _requireSignedInOwner(uid);
+    return _firestore.collection('users').doc(uid).collection('assessments');
+  }
+
+  void _requireSignedInOwner(String uid) {
+    if (signedInUserId != uid) {
+      throw StateError(
+        'Assessment access is limited to the signed-in account.',
+      );
+    }
+  }
+
+  Future<List<AssessmentRecord>> getRemoteAssessments(String uid) async {
+    final snapshot = await _assessmentCollection(
+      uid,
+    ).get(const GetOptions(source: Source.server));
+    return snapshot.docs
+        .map(
+          (document) => AssessmentRecord.fromFirestoreDocument(
+            userId: uid,
+            documentId: document.id,
+            data: document.data(),
+          ),
+        )
+        .toList(growable: false);
+  }
+
+  Future<AssessmentRecord?> getRemoteAssessment(
+    String uid,
+    String assessmentId,
+  ) async {
+    final snapshot = await _assessmentCollection(
+      uid,
+    ).doc(assessmentId).get(const GetOptions(source: Source.server));
+    if (!snapshot.exists) return null;
+    return AssessmentRecord.fromFirestoreDocument(
+      userId: uid,
+      documentId: snapshot.id,
+      data: snapshot.data()!,
+    );
+  }
+
+  Future<void> createRemoteAssessment(AssessmentRecord record) async {
+    final document = _assessmentCollection(
+      record.userId,
+    ).doc(record.assessmentId);
+    final data = record.toFirestoreDocument()
+      ..['createdAt'] = FieldValue.serverTimestamp()
+      ..['updatedAt'] = FieldValue.serverTimestamp();
+    await document.set(data);
+  }
+
+  Future<void> deleteRemoteAssessment(String uid, String assessmentId) async {
+    await _assessmentCollection(uid).doc(assessmentId).delete();
+  }
 
   /// Returns only locally cached profile data; it never waits for a network
   /// request before the Profile screen can render its auth-backed fallback.

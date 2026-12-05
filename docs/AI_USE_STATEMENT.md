@@ -6,3 +6,7 @@ AI authored the assessment model, validation, five-step assessment UI/state flow
 ## Phase 7 disclosure
 
 AI authored the prediction/classification models, service interface, deterministic local demo rules, result components and screen, assessment-service integration, and related documentation from the project owner's supplied specification. The mock is not trained, calibrated, diagnostic, or evaluated. `dart format` and `flutter analyze` completed; no automated tests, app launch/build, or device checks were performed. Phases 6 and 7 are intended for one owner-managed publication milestone, which is not yet confirmed complete.
+
+## Phase 8 disclosure
+
+AI authored the SQLite models/service, UID-scoped assessment repository and Firestore sync behavior, History/analytics UI, dashboard history integration, local Firestore rules update, and Phase 8 records from the project owner's supplied brief. Cloud rules were not deployed or emulator-validated; SQLite is not encrypted; no automated tests, build, launch, device checks, Firebase Console action, or Git operation was performed. The project owner remains responsible for understanding the code and testing it on Android.

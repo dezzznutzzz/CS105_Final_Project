@@ -1,11 +1,15 @@
+import 'dart:async';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/repositories/assessment_repository.dart';
 import '../../core/services/prediction/mock_prediction_service.dart';
 import '../../core/services/prediction/prediction_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/user_profile.dart';
 import '../assessment/assessment_screen.dart';
+import '../assessment/assessment_result_screen.dart';
 import '../dashboard/dashboard_screen.dart';
 import '../history/history_screen.dart';
 import '../profile/profile_screen.dart';
@@ -19,12 +23,51 @@ class MainScreen extends StatefulWidget {
   State<MainScreen> createState() => _MainScreenState();
 }
 
-class _MainScreenState extends State<MainScreen> {
+class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   int _selectedIndex = 0;
   final Set<int> _visitedTabs = {0};
   final PredictionService _predictionService = const MockPredictionService();
+  final AssessmentRepository _assessmentRepository =
+      AssessmentRepository.instance;
 
   UserProfile get _profile => UserProfile.fromFirebaseUser(widget.user);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _syncForCurrentUser();
+  }
+
+  @override
+  void didUpdateWidget(covariant MainScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.user.uid == widget.user.uid) return;
+    _selectedIndex = 0;
+    _visitedTabs
+      ..clear()
+      ..add(0);
+    _syncForCurrentUser();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _syncForCurrentUser();
+  }
+
+  void _syncForCurrentUser() {
+    unawaited(
+      _assessmentRepository
+          .syncPending(widget.user.uid)
+          .then<void>((_) {}, onError: (Object _) {}),
+    );
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 
   void _selectTab(int index) {
     if (index == _selectedIndex) return;
@@ -46,20 +89,32 @@ class _MainScreenState extends State<MainScreen> {
         0,
         DashboardScreen(
           profile: _profile,
+          userId: widget.user.uid,
           onStartAssessment: () => _selectTab(1),
           onOpenHistory: () => _selectTab(2),
           onOpenProfile: () => _selectTab(3),
+          onOpenAssessment: _openAssessment,
         ),
       ),
       _buildTab(
         1,
         AssessmentScreen(
           predictionService: _predictionService,
+          assessmentRepository: _assessmentRepository,
+          userId: widget.user.uid,
           isActive: _selectedIndex == 1,
           onNavigateHome: () => _selectTab(0),
         ),
       ),
-      _buildTab(2, HistoryScreen(onStartAssessment: () => _selectTab(1))),
+      _buildTab(
+        2,
+        HistoryScreen(
+          key: ValueKey('history-${widget.user.uid}'),
+          userId: widget.user.uid,
+          onStartAssessment: () => _selectTab(1),
+          onOpenRecord: _openAssessment,
+        ),
+      ),
       _buildTab(3, ProfileScreen(profile: _profile)),
     ];
 
@@ -115,5 +170,32 @@ class _MainScreenState extends State<MainScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _openAssessment(String assessmentId) async {
+    final userId = widget.user.uid;
+    try {
+      final record = await _assessmentRepository.getRecord(
+        userId,
+        assessmentId,
+      );
+      if (!mounted || record == null || widget.user.uid != userId) return;
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => AssessmentResultScreen(
+            result: record.prediction,
+            record: record,
+            isHistorical: true,
+            backActionLabel: 'Back to history',
+            onBackHome: () => Navigator.of(context).pop(),
+          ),
+        ),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('This assessment could not be opened.')),
+      );
+    }
   }
 }

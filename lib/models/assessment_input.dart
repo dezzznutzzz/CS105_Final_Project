@@ -29,6 +29,22 @@ class AssessmentInput {
   final int socialSupportRating;
   final int financialWorryRating;
 
+  factory AssessmentInput.fromRawFeatureMap(Map<String, dynamic> map) =>
+      AssessmentInput(
+        age: (map['age'] as num).toInt(),
+        sex: map['sex'] as String,
+        unitsEnrolled: (map['units_enrolled'] as num).toInt(),
+        currentGwa: (map['current_gwa'] as num).toDouble(),
+        sleepHours: (map['sleep_hours'] as num).toDouble(),
+        restingHeartRate: (map['resting_heart_rate'] as num?)?.toInt(),
+        dailyScreenTimeHours: (map['daily_screen_time_hrs'] as num).toDouble(),
+        weeklyExerciseMinutes: (map['weekly_exercise_min'] as num?)?.toDouble(),
+        deadlinesThisWeek: (map['deadlines_this_week'] as num).toInt(),
+        caffeineCupsPerDay: (map['caffeine_cups_per_day'] as num).toInt(),
+        socialSupportRating: (map['social_support_1to5'] as num).toInt(),
+        financialWorryRating: (map['financial_worry_1to5'] as num).toInt(),
+      );
+
   Map<String, Object?> toRawFeatureMap() => {
     'age': age,
     'sex': sex,
