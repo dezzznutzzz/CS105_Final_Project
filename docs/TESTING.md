@@ -1,0 +1,50 @@
+﻿# Testing and verification
+
+## Environment inspection
+
+- Student-reported regular VS Code terminal verification: Flutter 3.44.7 stable, Dart 3.12.2 stable, Android SDK 36.0.0, Java 21.0.5, Windows 11, Flutter at `C:\flutter`; Android SDK licenses accepted.
+- Codex shell: formatting and `flutter analyze` commands ran successfully. Version/device discovery from earlier attempts remains unavailable in the Codex shell.
+- Android emulator/connected device: not reported; run `flutter devices` in VS Code when ready.
+- `dart format lib test`: passed; 6 files checked, 0 changed.
+- `flutter analyze`: passed; no issues found.
+- `flutter test`: passed; 1 foundation widget test verifies app title, tagline, initial screen, wellness icon, and Material 3.
+- Manual UI acceptance: not run.
+
+## Phase 1 acceptance checklist
+
+- [x] `dart format lib test`.
+- [x] `flutter analyze`.
+- [x] Foundation widget test; authentication widget tests remain pending with the authentication GUI.
+- [ ] Check navigation, required fields, email format, signup password length and confirmation, and independent visibility toggles.
+- [ ] Inspect controller disposal and verify passwords are neither stored nor logged.
+- [ ] Inspect keyboard behavior, scrolling, small-screen layout, accessibility, and contrast on an emulator/device.
+- [x] Inspect `main.dart` architecture: it contains only imports, `main`, binding initialization, and `runApp`.
+- [ ] Inspect documentation updates.
+
+Record command output and device details only after executing each check.
+
+## VS Code terminal diagnostics (if needed)
+
+Environment versions and license acceptance are already reported as verified. Run this from the project directory to capture current device availability and diagnostics if needed:
+
+```powershell
+$env:Path -split ';' | Where-Object { $_ -match 'flutter|dart' }
+Get-Command flutter,dart -All
+flutter --version
+dart --version
+flutter doctor -v
+flutter devices
+```
+
+If a Flutter command remains stuck, run `flutter doctor -v` and share the last printed line; do not reinstall or change global settings until the cause is known.
+
+## Authentication GUI update
+
+- dart format lib test: passed after auth GUI changes (12 files checked).
+- flutter analyze: passed with no issues.
+- Widget test expectation now targets the login screen; test was not run after this change.
+- Application/device testing is left to the project owner as requested.
+
+Phase 2 configuration verification: `dart format lib` passed (11 files, 0 changed); `flutter analyze` passed. `:app:processDebugGoogleServices` succeeded and processed the matching JSON. Full `flutter build apk --debug` was stopped after over 150 seconds without further output. Gradle emitted existing AGP 9/Kotlin compatibility deprecation warnings. No app launch or device checks were performed.
+
+Phase 3: `dart format lib test` passed (18 files); `flutter analyze` passed. No automated tests, Android build, app launch, or device tests were run. Firestore rules require owner publication in Firebase Console.

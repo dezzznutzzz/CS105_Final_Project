@@ -1,0 +1,18 @@
+# Project plan
+
+## Phased roadmap
+
+1. **Phase 1 — Application foundation and authentication GUI.** Complete.
+2. **Phase 2 — Firebase configuration.** Connect the Android app to the existing Firebase project.
+3. **Phase 3 — Functional authentication.** Implement and verify Firebase login, signup, and password reset.
+4. **Phase 4 — Dashboard and main navigation.**
+5. **Phase 5 — First GitHub commit and push.** The project owner performs this after authentication and the initial dashboard are implemented.
+6. **Phase 6 — Student stress assessment.**
+7. **Phase 7 — Mock prediction and results.**
+8. **Phase 8 — History and analytics.**
+9. **Phase 9 — Additional application features.**
+10. **Phase 10 — Actual ONNX model integration.**
+11. **Phase 11 — Final testing and APK deployment.**
+12. **Phase 12 — Final documentation and submission.**
+
+Only the scope explicitly authorized for the current phase should be implemented.
