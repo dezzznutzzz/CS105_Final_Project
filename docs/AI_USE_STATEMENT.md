@@ -10,3 +10,9 @@ AI authored the prediction/classification models, service interface, determinist
 ## Phase 8 disclosure
 
 AI authored the SQLite models/service, UID-scoped assessment repository and Firestore sync behavior, History/analytics UI, dashboard history integration, local Firestore rules update, and Phase 8 records from the project owner's supplied brief. Cloud rules were not deployed or emulator-validated; SQLite is not encrypted; no automated tests, build, launch, device checks, Firebase Console action, or Git operation was performed. The project owner remains responsible for understanding the code and testing it on Android.
+
+## Phase 9.2 — Actual ONNX integration
+
+- AI authored model metadata validation, Python-equivalent feature engineering, reusable ONNX Runtime session and tensor lifecycle management, probability/label validation, active prediction-service wiring, error/retry presentation, asset registration, and documentation updates.
+- The ML team supplied the trained ONNX artifact and metadata; conversion metrics are recorded as reported and were not independently reproduced. The owner is responsible for Android inference testing.
+- `dart format lib` and `flutter analyze` passed after final cleanup; no tests, build, app launch, device test, or Git operation was performed.

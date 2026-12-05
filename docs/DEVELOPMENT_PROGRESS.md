@@ -2,22 +2,23 @@
 
 ## Current phase
 
-Phase 8 — Offline assessment history, optional cloud synchronization, and analytics.
+Phase 9.2 — Actual ONNX model integration.
 
 ## Completed
 
 - Phases 1–5.2 provide the foundation, authentication, Firebase setup, dashboard, profile, and navigation.
 - Phase 6 provides the five-step in-memory assessment, typed raw input, validation, review/edit flow, and nullable unknown values.
 - Phase 7 adds an injected mock prediction service, validated result model, and dedicated simulated-results interface. Phase 8 now persists completed records without changing the simulated status.
+- Phase 9.2 adds a CPU ONNX Runtime service and selected-feature engineering for the supplied Voting Ensemble. The active assessment flow now uses local ONNX inference; mock inference is no longer an active fallback.
 - The project owner reports external verification of the dataset in the ChatGPT project environment. The CSV is not local and Codex did not inspect it.
 - Phase 7 Dart formatting completed and Flutter analysis reported no issues.
 
 ## Owner actions / outstanding
 
 - The project owner will perform physical Android review. No app launch, build, automated test, emulator/device check, Firebase Console change, or Git operation was performed for Phase 7.
-- ONNX inference, preprocessing, missing-value support, and model explanations remain future work.
+- Full model explanations remain future work for Phase 9.3.
 - Phases 6 and 7 are planned for one GitHub milestone; it has not been published or marked complete.
-- The training team must confirm the final model contract and rating semantics before inference integration.
+- The model contract is taken from the supplied artifact/metadata. Cross-runtime equivalence and Android device compatibility remain owner verification items.
 
 ## Phase 8 implementation record
 
@@ -27,3 +28,12 @@ Phase 8 — Offline assessment history, optional cloud synchronization, and anal
 - Updated `firestore.rules` for the owner-only assessment subcollection. Rules were not deployed or emulator-validated. The owner must publish them in Firebase Console before cloud sync can be verified.
 - `dart format lib` and `flutter analyze` passed. No automated tests, build, app launch, emulator/physical-device test, Firebase Console changes, or Git operations were performed.
 - Physical layout, local database behavior on device, offline/online recovery, sync consent, cross-account isolation, deletion retry, and Firestore rules remain owner verification items. Phase 8 acceptance is pending.
+
+## Phase 9.2 implementation record
+
+- Inspected `assets/models/stress_model_final.onnx`, `assets/models/model_metadata_final.json`, and the available `assets/models/ml_utils_final.py` reference. The brief's `docs/model_reference/ml_utils_final.py` path does not exist in this workspace.
+- Added `flutter_onnxruntime` 1.10.0 (ONNX Runtime 1.28.0), bundled only the ONNX and JSON metadata assets, and added the plugin's Android ProGuard keep rule. No Android SDK, Gradle, or app launch/device check was run.
+- Verified the ONNX protobuf contract locally: 14 named float feature tensors shaped `[dynamic_batch, 1]`; outputs `label` (string) and `probabilities` (float, 3 classes); class order High, Low, Moderate. App initialization additionally validates runtime I/O metadata.
+- Confirmed graph Imputer uses NaN as missing sentinel and embeds fitted values; Scaler is also embedded. Dart feature engineering mirrors the Python source and does not impute or scale.
+- The metadata reports 69.77% accuracy and 70.29% macro F1. Conversion agreement/difference are ML-team reported only, not independently verified. No reference prediction vectors are present.
+- `dart format lib` and `flutter analyze` results are recorded in `docs/TESTING.md`. Automated tests, build, app launch, device checks, Firebase changes, and Git operations were not performed. Android inference and numerical equivalence remain pending owner testing.

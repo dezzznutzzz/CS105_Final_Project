@@ -61,7 +61,7 @@ class AssessmentResultScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 5),
                       Text(
-                        '${result.source == PredictionSource.mock ? 'Mock rules' : 'Model'} · ${result.modelIdentifier}',
+                        '${result.source == PredictionSource.mock ? 'Demo rules' : 'ONNX'} · ${result.modelIdentifier}',
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                       const SizedBox(height: 20),

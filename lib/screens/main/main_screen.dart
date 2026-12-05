@@ -4,7 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/repositories/assessment_repository.dart';
-import '../../core/services/prediction/mock_prediction_service.dart';
+import '../../core/services/prediction/onnx_prediction_service.dart';
 import '../../core/services/prediction/prediction_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/user_profile.dart';
@@ -26,7 +26,7 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   int _selectedIndex = 0;
   final Set<int> _visitedTabs = {0};
-  final PredictionService _predictionService = const MockPredictionService();
+  final PredictionService _predictionService = OnnxPredictionService.instance;
   final AssessmentRepository _assessmentRepository =
       AssessmentRepository.instance;
 

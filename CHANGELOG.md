@@ -40,3 +40,9 @@
 - Added a structured Profile screen with cached Firestore profile enrichment and Firebase Auth fallback.
 - Added account, security, About, and Privacy information sheets plus a separate confirmed sign-out sheet.
 - Added a floating rounded four-destination Material 3 navigation surface and refined Assessment/History placeholders.
+
+## Phase 9.2
+
+- Integrated the provided ONNX artifact through `flutter_onnxruntime` for on-device CPU inference.
+- Added the locally inspected named feature input/output contract, Python-matched feature engineering, embedded NaN-sentinel imputer/scaler use, probability checks, and non-simulated result persistence via the existing Phase 8 repository.
+- Added the Android model keep rule and model metadata/reference documentation. Dependency resolution, formatting, and static analysis passed; no Android inference is claimed.

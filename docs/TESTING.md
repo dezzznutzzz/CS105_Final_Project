@@ -55,3 +55,11 @@ Phase 3: `dart format lib test` passed (18 files); `flutter analyze` passed. No 
 - `flutter analyze`: passed with no issues.
 - Automated tests, build, app launch, emulator/device checks, Firebase rules deployment, and Git operations were not performed. Android behavior and Firestore sync remain for owner verification after publishing `firestore.rules`.
 - Recommended owner acceptance: create records offline and verify local save; verify UID separation across sign-out/sign-in; opt in and publish rules, then check pending/synced status; test disabling sync, retry, deletion/tombstone retry, filtering/charts, and dashboard totals on Android.
+
+## Phase 9.2 verification
+
+- `flutter pub get`: passed; resolved `flutter_onnxruntime` 1.10.0 and the existing dependency set.
+- `dart format lib`: passed; 59 Dart files checked, 0 changed on final run.
+- `flutter analyze`: passed with no issues after removing the integration lint warning.
+- No automated tests, build, app launch, device check, or Android inference was run as requested.
+- Owner Android checklist: complete an assessment with both optional inputs present and missing; confirm actual label/probabilities and no demo banner; verify age/sex remain visible in review/history but do not affect model inputs; retry after disabling/unavailable model assets; confirm local save and later optional Firestore sync.

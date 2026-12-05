@@ -20,7 +20,7 @@ Keep the architecture proportionate. Screen state and form controllers belong to
 
 ## Planned boundaries
 
-Firebase Authentication and Cloud Firestore are isolated in services. SQLite is the local source of truth for completed assessments; `AssessmentRepository` scopes records and sync preferences by authenticated UID and coordinates optional cloud copies. Prediction remains behind a service abstraction. ONNX inference is not integrated. Cloudinary and image storage are excluded.
+Firebase Authentication and Cloud Firestore are isolated in services. SQLite is the local source of truth for completed assessments; `AssessmentRepository` scopes records and sync preferences by authenticated UID and coordinates optional cloud copies. `OnnxPredictionService` composes a reusable local runtime session with separate feature engineering and validated model metadata; results continue through the existing local-first repository. Cloudinary and image storage are excluded.
 
 ## Initialization and presentation boundaries
 
@@ -33,4 +33,12 @@ Firebase Authentication and Cloud Firestore are isolated in services. SQLite is 
 - Local history is available without network or cloud consent. Firebase sync is opt-in; successful local save precedes upload. Uploads are marked synced only after Firestore acknowledges them.
 - Remote records are immutable. Same-ID content conflicts are reported as failures rather than overwritten. Local deletions of cloud-linked records remain tombstones until remote deletion succeeds.
 - SQLite is **not encrypted**. UID scoping provides account-level query isolation, not encryption at rest. Logout retains records under their original UID on the device.
-- The current Phase 7 prediction service is simulated. History and analytics separate demo records from model records and do not imply real model inference.
+- Previously stored Phase 7 records remain simulated. History and analytics separate those demo records from new ONNX model results.
+
+## Phase 9.2 local ONNX inference
+
+- `PredictionService` is bound to `OnnxPredictionService`; the mock service is no longer active in the authenticated app.
+- `OnnxModelService` loads the bundled model once, validates model I/O metadata, submits 14 named float tensors individually, and disposes per-run tensors and outputs.
+- `FeatureEngineeringService` reproduces the provided Python formulas and passes missing heart-rate/exercise as NaN for the model's embedded median imputer. The ONNX graph owns imputation and scaling.
+- The original 12 assessment fields (including age and sex) remain in result and history records; the model receives only the 14 selected numeric/engineered features.
+- Android runtime inference, operator compatibility on target devices, and cross-runtime numerical equivalence remain unverified until owner testing.

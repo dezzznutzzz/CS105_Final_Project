@@ -322,17 +322,19 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
     late final PredictionResult result;
     try {
       result = await widget.predictionService.predict(rawAssessment);
-    } catch (_) {
+    } catch (error) {
       if (!mounted || request != _requestGeneration || !widget.isActive) return;
       setState(() => _isSubmitting = false);
+      final message = error is PredictionServiceException
+          ? error.message
+          : 'We could not prepare an on-device result. Your answers are preserved; please retry.';
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          const SnackBar(
-            content: Text(
-              'We could not prepare your result. Please try again.',
-            ),
+          SnackBar(
+            content: Text(message),
             behavior: SnackBarBehavior.floating,
+            action: SnackBarAction(label: 'Retry', onPressed: () => _submit()),
           ),
         );
       return;
@@ -549,7 +551,7 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
       _stepHeading(
         'Step 1 · About you',
         'A little about you',
-        'These details help describe the student profile represented in the dataset.',
+        'Age and sex stay in your assessment record, but are not used by the prediction model.',
       ),
       const SizedBox(height: 20),
       _StepCard(
@@ -778,7 +780,7 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
       const SizedBox(height: 14),
       _notice(
         'Unknown values stay unknown',
-        'Heart rate or exercise can be marked unknown. No zero or average is substituted. Future model support for missing values is not yet established.',
+        'Unknown heart rate or exercise values are passed as missing to the model’s embedded imputer. The app does not substitute zero or another value.',
         Icons.info_outline_rounded,
       ),
     ],

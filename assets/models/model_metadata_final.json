@@ -1,0 +1,184 @@
+{
+  "model_name": "Voting Ensemble",
+  "classes": [
+    "High",
+    "Low",
+    "Moderate"
+  ],
+  "input_features": [
+    "age",
+    "sex",
+    "units_enrolled",
+    "current_gwa",
+    "sleep_hours",
+    "resting_heart_rate",
+    "daily_screen_time_hrs",
+    "weekly_exercise_min",
+    "deadlines_this_week",
+    "caffeine_cups_per_day",
+    "social_support_1to5",
+    "financial_worry_1to5"
+  ],
+  "engineered_features": [
+    "sleep_deficit",
+    "deadlines_per_unit",
+    "worry_support_gap",
+    "deadline_sleep_pressure"
+  ],
+  "selected_numeric_features": [
+    "units_enrolled",
+    "current_gwa",
+    "sleep_hours",
+    "resting_heart_rate",
+    "daily_screen_time_hrs",
+    "weekly_exercise_min",
+    "deadlines_this_week",
+    "caffeine_cups_per_day",
+    "social_support_1to5",
+    "financial_worry_1to5",
+    "sleep_deficit",
+    "deadlines_per_unit",
+    "worry_support_gap",
+    "deadline_sleep_pressure"
+  ],
+  "selected_categorical_features": [],
+  "sex_values": [
+    "Female",
+    "Male"
+  ],
+  "feature_ranges": {
+    "age": [
+      17.0,
+      25.0
+    ],
+    "units_enrolled": [
+      15.0,
+      26.0
+    ],
+    "current_gwa": [
+      1.0,
+      3.0
+    ],
+    "sleep_hours": [
+      2.5,
+      10.0
+    ],
+    "resting_heart_rate": [
+      52.0,
+      113.0
+    ],
+    "daily_screen_time_hrs": [
+      0.5,
+      18.0
+    ],
+    "weekly_exercise_min": [
+      0.0,
+      600.0
+    ],
+    "deadlines_this_week": [
+      0.0,
+      12.0
+    ],
+    "caffeine_cups_per_day": [
+      0.0,
+      7.0
+    ],
+    "social_support_1to5": [
+      1.0,
+      5.0
+    ],
+    "financial_worry_1to5": [
+      1.0,
+      5.0
+    ]
+  },
+  "reference_values": {
+    "age": 21.0,
+    "units_enrolled": 21.0,
+    "current_gwa": 1.9049999999999998,
+    "sleep_hours": 6.1,
+    "resting_heart_rate": 78.0,
+    "daily_screen_time_hrs": 6.0,
+    "weekly_exercise_min": 78.0,
+    "deadlines_this_week": 3.0,
+    "caffeine_cups_per_day": 2.0,
+    "social_support_1to5": 3.0,
+    "financial_worry_1to5": 3.0,
+    "sex": "Female"
+  },
+  "test_metrics": {
+    "accuracy": 0.6977272727272728,
+    "macro_precision": 0.6992191227301494,
+    "macro_recall": 0.7085497835497835,
+    "macro_f1": 0.7029475622576631,
+    "macro_roc_auc": 0.8699884585111858
+  },
+  "dataset": "S5_student_stress_level.csv (synthetic, instructor-provided)",
+  "disclaimer": "For educational purposes only; not for real academic, medical, or psychological decisions.",
+  "onnx": {
+    "file": "stress_model_final.onnx",
+    "inputs": [
+      {
+        "name": "units_enrolled",
+        "type": "float"
+      },
+      {
+        "name": "current_gwa",
+        "type": "float"
+      },
+      {
+        "name": "sleep_hours",
+        "type": "float"
+      },
+      {
+        "name": "resting_heart_rate",
+        "type": "float"
+      },
+      {
+        "name": "daily_screen_time_hrs",
+        "type": "float"
+      },
+      {
+        "name": "weekly_exercise_min",
+        "type": "float"
+      },
+      {
+        "name": "deadlines_this_week",
+        "type": "float"
+      },
+      {
+        "name": "caffeine_cups_per_day",
+        "type": "float"
+      },
+      {
+        "name": "social_support_1to5",
+        "type": "float"
+      },
+      {
+        "name": "financial_worry_1to5",
+        "type": "float"
+      },
+      {
+        "name": "sleep_deficit",
+        "type": "float"
+      },
+      {
+        "name": "deadlines_per_unit",
+        "type": "float"
+      },
+      {
+        "name": "worry_support_gap",
+        "type": "float"
+      },
+      {
+        "name": "deadline_sleep_pressure",
+        "type": "float"
+      }
+    ],
+    "output_class_order": [
+      "High",
+      "Low",
+      "Moderate"
+    ]
+  }
+}

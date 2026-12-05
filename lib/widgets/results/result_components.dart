@@ -281,7 +281,7 @@ class StressClassificationCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Simulated result',
+                        isSimulated ? 'Simulated result' : 'Model prediction',
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
                           color: AppColors.primaryText.withValues(alpha: .67),
                         ),
@@ -305,7 +305,9 @@ class StressClassificationCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'This is a temporary demonstration based on simple rules. It is not a diagnosis or a finding about your health.',
+              isSimulated
+                  ? 'This is a temporary demonstration based on simple rules. It is not a diagnosis or a finding about your health.'
+                  : 'This is an educational model output, not a diagnosis, clinical advice, or a guarantee about an individual outcome.',
               style: Theme.of(
                 context,
               ).textTheme.bodySmall?.copyWith(height: 1.45),
@@ -394,7 +396,7 @@ class ClassDistributionCard extends StatelessWidget {
           : 'Class distribution',
       subtitle: isSimulated
           ? 'Demonstration values only · not model confidence'
-          : 'Model probability values',
+          : 'ONNX model probabilities; not guaranteed correctness',
       icon: Icons.equalizer_rounded,
       child: Column(
         children: [
@@ -425,6 +427,9 @@ class _DistributionBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final percent = (value * 100).round();
+    final percentLabel = isSimulated
+        ? '$percent%'
+        : '${(value * 100).toStringAsFixed(1)}%';
     return Padding(
       padding: const EdgeInsets.only(bottom: 15),
       child: Column(
@@ -439,7 +444,7 @@ class _DistributionBar extends StatelessWidget {
                   ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                 ),
               ),
-              Text('$percent%', style: Theme.of(context).textTheme.labelLarge),
+              Text(percentLabel, style: Theme.of(context).textTheme.labelLarge),
               if (isSimulated) ...[
                 const SizedBox(width: 5),
                 const Icon(Icons.info_outline_rounded, size: 15),
@@ -458,7 +463,7 @@ class _DistributionBar extends StatelessWidget {
               builder: (context, progress, _) => Semantics(
                 label:
                     '${level.label}${isSimulated ? ' simulated' : ''} distribution',
-                value: '$percent percent',
+                value: '$percentLabel probability',
                 child: LinearProgressIndicator(
                   value: progress,
                   minHeight: 9,
@@ -486,14 +491,12 @@ class PredictionObservationsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _ResultCard(
-    title: isSimulated
-        ? 'Your submitted observations'
-        : 'Prediction explanations',
+    title: 'Your submitted observations',
     subtitle: factors.isEmpty
         ? 'No additional observation details are available.'
         : isSimulated
         ? 'These are the answers you provided, not causes or feature-importance scores.'
-        : 'Explanations supplied by the prediction model. They do not establish causes.',
+        : 'These describe your submitted answers only; they are not individual model explanations or causes.',
     icon: Icons.fact_check_outlined,
     child: factors.isEmpty
         ? const SizedBox.shrink()

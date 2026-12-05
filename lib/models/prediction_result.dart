@@ -93,8 +93,8 @@ class PredictionResult {
   Map<StressLevel, double>? get displayDistribution =>
       isSimulated ? simulatedClassDistribution : probabilityDistribution;
 
-  /// Storage-neutral record shape for a later history phase. No storage is
-  /// performed by this model or by the Phase 7 mock service.
+  /// Storage-neutral serialization shared by the local history store and
+  /// Firestore repository for both mock and actual model results.
   Map<String, Object?> toRecordMap() => {
     'stress_level': stressLevel.name,
     'input': input.toRawFeatureMap(),
@@ -146,7 +146,7 @@ class PredictionResult {
       0,
       (sum, value) => sum + value,
     );
-    if ((total - 1).abs() > 1e-9) return false;
+    if ((total - 1).abs() > .001) return false;
     final maximum = distribution.values.reduce((a, b) => a > b ? a : b);
     return distribution[predicted] == maximum;
   }
