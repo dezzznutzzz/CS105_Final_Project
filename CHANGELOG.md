@@ -20,6 +20,14 @@
 - Added animated signup password checks, confirmation-match feedback, oversized bottom background circles, and the “John Doe” name hint.
 # Changelog
 
+## Phase 9.3
+
+- Added sequential ONNX reference-value occlusion for individual assessment explanations and retry/persistence through the existing local record, with owner-scoped explanation-only Firestore updates.
+- Added signed percentage-point explanation cards, method details, and simple answer-based supportive suggestions separate from the model.
+- Added the Profile-linked About Model screen with verified metadata, limitations, scroll-triggered/reduced-motion-aware presentation, and model card documentation.
+- Added owner-supplied, source-attributed training details, soft-voting estimator cards, cross-validation comparison, dataset class/split facts, and exact held-out permutation-importance values.
+- No new dependency was added. Formatting and analysis passed; tests, build, launch, device checks, Firestore deployment, and Git operations were not performed.
+
 ## Phase 8
 
 - Added local-first, UID-scoped SQLite assessment history with schema versioning, per-user cloud-sync preferences, stable record IDs, and deletion tombstones.

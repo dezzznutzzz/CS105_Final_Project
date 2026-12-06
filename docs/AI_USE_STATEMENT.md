@@ -16,3 +16,9 @@ AI authored the SQLite models/service, UID-scoped assessment repository and Fire
 - AI authored model metadata validation, Python-equivalent feature engineering, reusable ONNX Runtime session and tensor lifecycle management, probability/label validation, active prediction-service wiring, error/retry presentation, asset registration, and documentation updates.
 - The ML team supplied the trained ONNX artifact and metadata; conversion metrics are recorded as reported and were not independently reproduced. The owner is responsible for Android inference testing.
 - `dart format lib` and `flutter analyze` passed after final cleanup; no tests, build, app launch, device test, or Git operation was performed.
+
+## Phase 9.3
+
+AI assistance authored the reference-value occlusion service, explanation data model and persistence, contribution visualization/retry, simple answer-based wellness suggestion rules, Profile navigation and About Model presentation, viewport/reduced-motion animation utilities, Firestore rules-source updates, and the Phase 9.3 model/phase documentation. The project owner reports Android Low, Moderate, and High scenarios from the prior phase; they were not repeated here. Formatting and whole-project analysis passed. Automated tests, build, app launch, device testing, Firestore deployment, and Git operations were not performed. Source-artifact gaps and limits are recorded in `docs/MODEL_CARD.md`.
+
+For the Phase 9.3 supplementary update, the project owner provided details verified by the ML team against its final notebook, saved execution outputs, dataset, and model metadata. AI encoded those supplied values in `ModelTrainingInfo` and updated the About Model screen and documentation. The notebook and CSV were not in the local workspace, and AI does not claim to have independently inspected them.

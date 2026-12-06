@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/services/auth_service.dart';
 import '../../core/services/firestore_service.dart';
 import '../../models/user_profile.dart';
+import 'about_model_screen.dart';
 import '../../widgets/dialogs/logout_confirmation_sheet.dart';
 import '../../widgets/entrance_animation.dart';
 import '../../widgets/profile/profile_header.dart';
@@ -254,6 +255,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     onTap: _showAbout,
                   ),
                   ProfileMenuTile(
+                    icon: Icons.psychology_outlined,
+                    title: 'About Model',
+                    subtitle: 'Explore the intelligence behind StressLens',
+                    onTap: _openAboutModel,
+                  ),
+                  ProfileMenuTile(
                     icon: Icons.privacy_tip_outlined,
                     title: 'Privacy information',
                     subtitle: 'How account information is used',
@@ -292,6 +299,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  void _openAboutModel() {
+    Navigator.of(context).push<void>(
+      PageRouteBuilder<void>(
+        pageBuilder: (_, animation, secondaryAnimation) =>
+            const AboutModelScreen(),
+        transitionsBuilder: (_, animation, secondaryAnimation, child) =>
+            FadeTransition(
+              opacity: animation,
+              child: SlideTransition(
+                position:
+                    Tween<Offset>(
+                      begin: const Offset(.04, 0),
+                      end: Offset.zero,
+                    ).animate(
+                      CurvedAnimation(
+                        parent: animation,
+                        curve: Curves.easeOutCubic,
+                      ),
+                    ),
+                child: child,
+              ),
+            ),
+        transitionDuration: const Duration(milliseconds: 280),
       ),
     );
   }

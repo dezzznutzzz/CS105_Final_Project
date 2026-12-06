@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../core/constants/assessment_constants.dart';
 import '../../core/repositories/assessment_repository.dart';
 import '../../core/services/prediction/prediction_service.dart';
+import '../../core/services/prediction/onnx_prediction_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/validators/assessment_validator.dart';
 import '../../models/assessment_input.dart';
@@ -366,6 +367,10 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
           record: record,
           repository: widget.assessmentRepository,
           initialSaveFailed: saveFailed,
+          onRetryExplanation: widget.predictionService is OnnxPredictionService
+              ? () => (widget.predictionService as OnnxPredictionService)
+                    .explainExisting(result)
+              : null,
           onBackHome: () {
             widget.onNavigateHome();
             Navigator.of(context).pop();

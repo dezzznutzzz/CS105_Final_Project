@@ -265,18 +265,18 @@ class _HistoryScreenState extends State<HistoryScreen> {
           onRefresh: _refresh,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(20, 10, 20, 30),
+            padding: const EdgeInsets.fromLTRB(22, 16, 22, 38),
             children: [
               Text(
                 'Your wellness journey',
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
-              const SizedBox(height: 5),
+              const SizedBox(height: 8),
               Text(
                 'Review completed check-ins saved on this device.',
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 24),
               HistorySyncCard(
                 enabled: _syncEnabled,
                 pendingCount: _pendingCount,
@@ -285,7 +285,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 onToggle: _requestSyncChange,
                 onSync: _runSync,
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 30),
               if (_loading)
                 const Padding(
                   padding: EdgeInsets.all(36),
@@ -307,49 +307,49 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     'Activity overview',
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 14),
                   if (demoRecords.isNotEmpty) ...[
                     AssessmentActivityCard(
                       records: demoRecords,
                       isSimulated: true,
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 18),
                     StressDistributionChart(
                       records: demoRecords,
                       isSimulated: true,
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 18),
                     StressTrendChart(records: demoRecords, isSimulated: true),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 18),
                   ],
                   if (modelRecords.isNotEmpty) ...[
                     AssessmentActivityCard(
                       records: modelRecords,
                       isSimulated: false,
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 18),
                     StressDistributionChart(
                       records: modelRecords,
                       isSimulated: false,
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 18),
                     StressTrendChart(records: modelRecords, isSimulated: false),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 18),
                   ],
                 ],
-                const SizedBox(height: 8),
+                const SizedBox(height: 18),
                 Text(
                   'Your check-ins',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 14),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
                       for (final filter in _HistoryFilter.values)
                         Padding(
-                          padding: const EdgeInsets.only(right: 7),
+                          padding: const EdgeInsets.only(right: 10),
                           child: HistoryFilterChip(
                             label: filter.label,
                             selected: _filter == filter,
@@ -366,7 +366,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 14),
                 if (records.isEmpty)
                   HistoryEmptyState(
                     title: 'No matching assessments',

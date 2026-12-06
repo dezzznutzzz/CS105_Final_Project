@@ -559,18 +559,25 @@ class _ObservationRow extends StatelessWidget {
 }
 
 class WellnessGuidanceCard extends StatelessWidget {
-  const WellnessGuidanceCard({super.key});
+  const WellnessGuidanceCard({super.key, required this.input});
 
-  static const _suggestions = [
-    'Take short pauses between study sessions when you can.',
-    'Aim for routines that leave room for rest, movement, and meals.',
-    'Consider checking in with someone you trust or a campus support service if you would like to talk.',
+  final AssessmentInput input;
+
+  List<String> get _suggestions => [
+    if (input.deadlinesThisWeek > 0)
+      'You reported ${input.deadlinesThisWeek} deadline${input.deadlinesThisWeek == 1 ? '' : 's'} this week. If it helps, choose one manageable next step and plan a short pause between tasks.',
+    if (input.financialWorryRating >= 4)
+      'You marked financial worry near the higher end of the scale. If you want support, consider speaking with someone you trust or a campus service.',
+    if (input.socialSupportRating <= 2)
+      'You marked social support near the lower end of the scale. A check-in with a trusted person could be an option if that feels comfortable.',
+    'When it suits your schedule, make space for rest, movement, and regular meals.',
   ];
 
   @override
   Widget build(BuildContext context) => _ResultCard(
-    title: 'Gentle ideas for your well-being',
-    subtitle: 'General suggestions—choose what feels useful to you.',
+    title: 'Suggestions for your well-being',
+    subtitle:
+        'General, supportive suggestions selected by simple rules from your answers. The prediction model does not generate this advice.',
     icon: Icons.spa_outlined,
     child: Column(
       children: [

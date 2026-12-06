@@ -63,3 +63,12 @@ Phase 3: `dart format lib test` passed (18 files); `flutter analyze` passed. No 
 - `flutter analyze`: passed with no issues after removing the integration lint warning.
 - No automated tests, build, app launch, device check, or Android inference was run as requested.
 - Owner Android checklist: complete an assessment with both optional inputs present and missing; confirm actual label/probabilities and no demo banner; verify age/sex remain visible in review/history but do not affect model inputs; retry after disabling/unavailable model assets; confirm local save and later optional Firestore sync.
+
+## Phase 9.3 verification
+
+- `dart format lib`: passed; all 67 Dart files checked, 0 changed on final run after the supplementary model-info update.
+- `flutter analyze`: passed with no issues after the supplementary model-info update.
+- Automated tests were not run as explicitly requested. No build, launch, emulator/device check, or physical-phone verification was performed in this session.
+- The project owner reports physical Android scenarios for Low, Moderate, and High from Phase 9.2; they do not verify Phase 9.3 explanation values or UI behavior.
+- Manual checks: review all ten individual comparisons; check fixed predicted-class basis, percentage-point sign, omitted heart-rate/exercise handling, retry, local history persistence, Firestore explanation update after publishing rules, offline operation, scroll-triggered motion, reduced motion, text scaling, and small Android screens.
+- The project owner supplied the training facts after ML-team inspection of notebook/dataset artifacts; those files were not locally available, so no local artifact validation or claim of assistant inspection is made. The Python helper is under `assets/models/` but is not listed in `pubspec.yaml` assets.

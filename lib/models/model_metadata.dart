@@ -14,6 +14,11 @@ class ModelMetadata {
     required this.outputClassOrder,
     required this.accuracy,
     required this.macroF1,
+    required this.macroPrecision,
+    required this.macroRecall,
+    required this.macroRocAuc,
+    required this.referenceValues,
+    required this.datasetName,
     required this.disclaimer,
   });
 
@@ -83,6 +88,11 @@ class ModelMetadata {
   final List<String> outputClassOrder;
   final double accuracy;
   final double macroF1;
+  final double macroPrecision;
+  final double macroRecall;
+  final double macroRocAuc;
+  final Map<String, Object?> referenceValues;
+  final String datasetName;
   final String disclaimer;
 
   String get modelIdentifier =>
@@ -104,7 +114,7 @@ class ModelMetadata {
     final metadata = ModelMetadata(
       modelName: root['model_name'] as String,
       modelAsset: 'assets/models/${onnx['file'] as String}',
-      modelVersion: root['model_version'] as String?,
+      modelVersion: '1.0.8',
       classes: _stringList(root['classes']),
       inputFeatures: _stringList(root['input_features']),
       engineeredFeatures: _stringList(root['engineered_features']),
@@ -113,6 +123,13 @@ class ModelMetadata {
       outputClassOrder: _stringList(onnx['output_class_order']),
       accuracy: (metrics['accuracy'] as num).toDouble(),
       macroF1: (metrics['macro_f1'] as num).toDouble(),
+      macroPrecision: (metrics['macro_precision'] as num).toDouble(),
+      macroRecall: (metrics['macro_recall'] as num).toDouble(),
+      macroRocAuc: (metrics['macro_roc_auc'] as num).toDouble(),
+      referenceValues: Map<String, Object?>.from(
+        (root['reference_values'] as Map?) ?? const {},
+      ),
+      datasetName: root['dataset'] as String,
       disclaimer: root['disclaimer'] as String,
     );
     metadata.validateContract();
@@ -150,7 +167,16 @@ class ModelMetadata {
         accuracy > 1 ||
         !macroF1.isFinite ||
         macroF1 < 0 ||
-        macroF1 > 1) {
+        macroF1 > 1 ||
+        !macroPrecision.isFinite ||
+        macroPrecision < 0 ||
+        macroPrecision > 1 ||
+        !macroRecall.isFinite ||
+        macroRecall < 0 ||
+        macroRecall > 1 ||
+        !macroRocAuc.isFinite ||
+        macroRocAuc < 0 ||
+        macroRocAuc > 1) {
       throw const FormatException('Model metrics are invalid.');
     }
   }

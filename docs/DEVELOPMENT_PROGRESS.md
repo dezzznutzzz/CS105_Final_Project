@@ -16,9 +16,22 @@ Phase 9.2 — Actual ONNX model integration.
 ## Owner actions / outstanding
 
 - The project owner will perform physical Android review. No app launch, build, automated test, emulator/device check, Firebase Console change, or Git operation was performed for Phase 7.
-- Full model explanations remain future work for Phase 9.3.
+- Phase 9.3 now provides per-assessment reference-value occlusion explanations; see the Phase 9.3 record below for its limits and verification status.
 - Phases 6 and 7 are planned for one GitHub milestone; it has not been published or marked complete.
 - The model contract is taken from the supplied artifact/metadata. Cross-runtime equivalence and Android device compatibility remain owner verification items.
+
+## Phase 9.3 implementation record
+
+- Added real ONNX reference-value occlusion, saved per-result explanation data, result explanation cards, answer-based general suggestions, About Model profile navigation/screen, viewport-aware animations, and model/privacy documentation.
+- Project-owner-reported Android Low, Moderate, and High scenarios are recorded as reports. They are not claimed as Codex verification of numerical equivalence or missing-value behavior.
+- Static analysis and formatting passed. Tests, build, app launch, device checks, Firestore rule deployment, and Git operations were not performed.
+- Remaining evidence gaps: reference-value derivation, wellness-suggestion source review, reproducible ONNX equivalence, and Android verification of Phase 9.3 UI/explanations.
+
+## Phase 9.3 supplementary training information
+
+- The project owner supplied additional verified details after the ML team inspected the final training notebook, saved outputs, dataset, and deployment metadata. The notebook and CSV are not present locally; AI did not claim to inspect them.
+- Added typed `ModelTrainingInfo` data and About Model presentation for dataset distribution, stratified split/tuning, soft-voting configuration, cross-validation comparisons, and held-out permutation importance.
+- The remaining evidence gaps are reference-value derivation, wellness-suggestion source review, reproducible ONNX equivalence, and Android verification of Phase 9.3 UI/explanations.
 
 ## Phase 8 implementation record
 

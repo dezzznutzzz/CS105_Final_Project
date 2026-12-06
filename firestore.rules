@@ -85,7 +85,8 @@ service cloud.firestore {
           'probability_distribution',
           'simulated_class_distribution',
           'confidence',
-          'explanations'
+          'explanations',
+          'model_explanation'
         ])
         && data.record.stress_level in ['low', 'moderate', 'high']
         && data.record.completed_at is string
@@ -109,6 +110,34 @@ service cloud.firestore {
               && data.record.source == 'onnx'
               && data.record.simulated_class_distribution == null))
         && data.record.explanations is list
+        && (!data.record.keys().hasAny(['model_explanation'])
+          || data.record.model_explanation == null
+          || (data.record.model_explanation is map
+            && data.record.model_explanation.keys().hasAll([
+              'method',
+              'baseline_class',
+              'baseline_probability',
+              'unavailable_reason',
+              'omitted_features',
+              'contributions'
+            ])
+            && data.record.model_explanation.keys().hasOnly([
+              'method',
+              'baseline_class',
+              'baseline_probability',
+              'unavailable_reason',
+              'omitted_features',
+              'contributions'
+            ])
+            && data.record.model_explanation.method == 'reference_value_occlusion'
+            && data.record.model_explanation.baseline_class in ['High', 'Low', 'Moderate']
+            && data.record.model_explanation.baseline_probability is number
+            && data.record.model_explanation.baseline_probability >= 0
+            && data.record.model_explanation.baseline_probability <= 1
+            && data.record.model_explanation.omitted_features is list
+            && data.record.model_explanation.omitted_features.size() <= 10
+            && data.record.model_explanation.contributions is list
+            && data.record.model_explanation.contributions.size() <= 10))
         && data.record.input is map
         && data.record.input.keys().hasAll([
           'age',
@@ -182,9 +211,17 @@ service cloud.firestore {
           && hasValidAssessment(request.resource.data, uid, assessmentId)
           && request.resource.data.createdAt == request.time
           && request.resource.data.updatedAt == request.time;
-        // Completed assessment records are immutable. Clients may only delete
-        // their own document; no client can reassign ownership or edit history.
-        allow update: if false;
+        // Prediction data is immutable after creation. A client may only add
+        // or replace the optional explanation for its own unchanged record.
+        allow update: if isOwner(uid)
+          && hasValidAssessment(request.resource.data, uid, assessmentId)
+          && resource.data.uid == uid
+          && resource.data.assessmentId == assessmentId
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['record', 'updatedAt'])
+          && request.resource.data.record.diff(resource.data.record)
+            .affectedKeys().hasOnly(['model_explanation'])
+          && request.resource.data.updatedAt == request.time;
         allow delete: if isOwner(uid)
           && (!exists(/databases/$(database)/documents/users/$(uid)/assessments/$(assessmentId))
             || (resource.data.uid == uid

@@ -48,13 +48,14 @@ class AssessmentRecord {
   }
 
   AssessmentRecord copyWith({
+    PredictionResult? prediction,
     DateTime? modifiedAtUtc,
     AssessmentSyncStatus? syncStatus,
     bool? isDeleted,
   }) => AssessmentRecord(
     assessmentId: assessmentId,
     userId: userId,
-    prediction: prediction,
+    prediction: prediction ?? this.prediction,
     modifiedAtUtc: modifiedAtUtc?.toUtc() ?? this.modifiedAtUtc.toUtc(),
     syncStatus: syncStatus ?? this.syncStatus,
     isDeleted: isDeleted ?? this.isDeleted,

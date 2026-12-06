@@ -42,3 +42,11 @@ Firebase Authentication and Cloud Firestore are isolated in services. SQLite is 
 - `FeatureEngineeringService` reproduces the provided Python formulas and passes missing heart-rate/exercise as NaN for the model's embedded median imputer. The ONNX graph owns imputation and scaling.
 - The original 12 assessment fields (including age and sex) remain in result and history records; the model receives only the 14 selected numeric/engineered features.
 - Android runtime inference, operator compatibility on target devices, and cross-runtime numerical equivalence remain unverified until owner testing.
+
+## Phase 9.3 explanation and model-information flow
+
+- `PredictionExplanationService` reuses `OnnxModelService` after the baseline run and evaluates one original numeric feature per sequential ONNX run. `FeatureEngineeringService` rebuilds the dependent feature map for each changed assessment. It excludes age, sex, engineered inputs as independent factors, and null original measurements.
+- `PredictionResult.modelExplanation` is optional and serialized in the record JSON alongside (not in place of) submitted-answer observations. Older records parse with a null explanation. SQLite schema remains unchanged.
+- Retry updates only the model explanation in local history. With sync consent, the repository syncs that explanation field to the owner’s Firestore record. `firestore.rules` validates the explanation structure and allows no other content update to an existing assessment. The owner must publish and verify the rules.
+- `AboutModelScreen` owns the model explainer presentation. `RevealOnScroll` uses the screen's scroll controller, one-time viewport checks, and reduced-motion preference. No animation package was added.
+- `ModelTrainingInfo` is a typed, supplementary constant model for notebook/dataset facts supplied by the project owner after ML-team inspection. Runtime inference contracts and evaluation metrics continue to come from `model_metadata_final.json`; the ONNX model and source metadata JSON are unchanged. `assets/models/ml_utils_final.py` is not listed as a Flutter asset.

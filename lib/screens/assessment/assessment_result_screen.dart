@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import '../../core/repositories/assessment_repository.dart';
 import '../../models/assessment_record.dart';
 import '../../models/prediction_result.dart';
+import '../../models/prediction_explanation.dart';
 import '../../widgets/entrance_animation.dart';
 import '../../widgets/results/result_components.dart';
+import '../../widgets/results/prediction_explanation_card.dart';
 
-class AssessmentResultScreen extends StatelessWidget {
+class AssessmentResultScreen extends StatefulWidget {
   const AssessmentResultScreen({
     super.key,
     required this.result,
@@ -17,6 +19,7 @@ class AssessmentResultScreen extends StatelessWidget {
     this.repository,
     this.initialSaveFailed = false,
     this.isHistorical = false,
+    this.onRetryExplanation,
   });
 
   final PredictionResult result;
@@ -27,9 +30,48 @@ class AssessmentResultScreen extends StatelessWidget {
   final AssessmentRepository? repository;
   final bool initialSaveFailed;
   final bool isHistorical;
+  final Future<PredictionExplanation> Function()? onRetryExplanation;
+
+  @override
+  State<AssessmentResultScreen> createState() => _AssessmentResultScreenState();
+}
+
+class _AssessmentResultScreenState extends State<AssessmentResultScreen> {
+  late PredictionExplanation? _modelExplanation =
+      widget.result.modelExplanation;
+
+  Future<void> _retryExplanation() async {
+    final retry = widget.onRetryExplanation;
+    if (retry == null) return;
+    final explanation = await retry();
+    if (!mounted) return;
+    setState(() => _modelExplanation = explanation);
+    final record = widget.record;
+    final repository = widget.repository;
+    if (record != null && repository != null && !widget.initialSaveFailed) {
+      final updated = record.copyWith(
+        prediction: widget.result.copyWith(modelExplanation: explanation),
+      );
+      try {
+        await repository.saveModelExplanation(updated, explanation);
+      } catch (_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            const SnackBar(
+              content: Text(
+                'The explanation is shown, but its history update could not be saved.',
+              ),
+            ),
+          );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final result = widget.result;
     return Scaffold(
       appBar: AppBar(title: const Text('Your result')),
       body: SafeArea(
@@ -61,7 +103,7 @@ class AssessmentResultScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 5),
                       Text(
-                        '${result.source == PredictionSource.mock ? 'Demo rules' : 'ONNX'} · ${result.modelIdentifier}',
+                        '${result.source == PredictionSource.mock ? 'Demo rules' : 'ONNX'} · ${result.modelIdentifier.replaceAll('version not specified', 'version 1.0.8')}',
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                       const SizedBox(height: 20),
@@ -75,27 +117,41 @@ class AssessmentResultScreen extends StatelessWidget {
                         isSimulated: result.isSimulated,
                       ),
                       const SizedBox(height: 14),
-                      if (!isHistorical && record != null && repository != null)
+                      if (!widget.isHistorical &&
+                          widget.record != null &&
+                          widget.repository != null)
                         AssessmentPersistenceCard(
-                          record: record!,
-                          repository: repository!,
-                          initialSaveFailed: initialSaveFailed,
+                          record: widget.record!,
+                          repository: widget.repository!,
+                          initialSaveFailed: widget.initialSaveFailed,
                         ),
-                      if (!isHistorical && record != null && repository != null)
+                      if (!widget.isHistorical &&
+                          widget.record != null &&
+                          widget.repository != null)
                         const SizedBox(height: 14),
+                      if (!result.isSimulated)
+                        PredictionExplanationCard(
+                          explanation: _modelExplanation,
+                          onRetry: !widget.isHistorical
+                              ? (widget.onRetryExplanation == null
+                                    ? null
+                                    : _retryExplanation)
+                              : null,
+                        ),
+                      if (!result.isSimulated) const SizedBox(height: 14),
                       PredictionObservationsCard(
                         factors: result.explanations,
                         isSimulated: result.isSimulated,
                       ),
                       const SizedBox(height: 14),
-                      const WellnessGuidanceCard(),
+                      WellnessGuidanceCard(input: result.input),
                       const SizedBox(height: 14),
                       AssessmentSummaryCard(input: result.input),
                       const SizedBox(height: 22),
                       ResultActionButtons(
-                        onBackHome: onBackHome,
-                        onTakeAnother: onTakeAnother,
-                        backActionLabel: backActionLabel,
+                        onBackHome: widget.onBackHome,
+                        onTakeAnother: widget.onTakeAnother,
+                        backActionLabel: widget.backActionLabel,
                       ),
                     ],
                   ),

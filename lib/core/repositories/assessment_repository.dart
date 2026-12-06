@@ -5,6 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../models/assessment_record.dart';
 import '../../models/assessment_sync_status.dart';
 import '../../models/prediction_result.dart';
+import '../../models/prediction_explanation.dart';
 import '../services/database/local_database_service.dart';
 import '../services/firestore_service.dart';
 
@@ -83,6 +84,41 @@ class AssessmentRepository {
     _notify(record.userId);
     return await _database.getRecord(record.userId, record.assessmentId) ??
         toSave;
+  }
+
+  Future<AssessmentRecord> saveModelExplanation(
+    AssessmentRecord record,
+    PredictionExplanation explanation,
+  ) async {
+    _verifySignedInOwner(record.userId);
+    final existing = await _database.getRecord(
+      record.userId,
+      record.assessmentId,
+    );
+    if (existing == null ||
+        !existing.prediction.hasSamePredictionExceptExplanation(
+          record.prediction,
+        )) {
+      throw StateError('Assessment record changed before explanation save.');
+    }
+    final data = record.prediction.toRecordMap()
+      ..['model_explanation'] = explanation.toMap();
+    final prediction = PredictionResult.fromRecordMap(data);
+    final cloudEnabled = await _database.getCloudSyncEnabled(record.userId);
+    final updated = existing.copyWith(
+      prediction: prediction,
+      modifiedAtUtc: DateTime.now().toUtc(),
+      syncStatus: cloudEnabled
+          ? AssessmentSyncStatus.pendingUpload
+          : AssessmentSyncStatus.localOnly,
+    );
+    await _database.replacePrediction(updated);
+    _notify(record.userId);
+    if (cloudEnabled) {
+      await syncPending(record.userId);
+    }
+    return await _database.getRecord(record.userId, record.assessmentId) ??
+        updated;
   }
 
   Future<List<AssessmentRecord>> getHistory(String userId) {
@@ -259,6 +295,12 @@ class AssessmentRepository {
           AssessmentSyncStatus.synced,
         );
         _notify(userId);
+      } else if (local.syncStatus == AssessmentSyncStatus.pendingUpload &&
+          local.prediction.hasSamePredictionExceptExplanation(
+            remote.prediction,
+          ) &&
+          local.prediction.modelExplanation != null) {
+        // The pending explanation-only change is applied in the upload pass.
       } else {
         // Completed records are immutable; a same-ID content conflict is not
         // silently resolved by overwriting either copy.
@@ -285,8 +327,17 @@ class AssessmentRepository {
         final remote = remoteById[record.assessmentId];
         if (remote != null) {
           if (!remote.hasSamePrediction(record)) {
-            failures++;
-            continue;
+            if (record.prediction.hasSamePredictionExceptExplanation(
+                  remote.prediction,
+                ) &&
+                record.prediction.modelExplanation != null) {
+              await _retry(
+                () => _firestore.updateRemotePredictionExplanation(record),
+              );
+            } else {
+              failures++;
+              continue;
+            }
           }
         } else {
           await _retry(() => _firestore.createRemoteAssessment(record));

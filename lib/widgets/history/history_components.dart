@@ -95,14 +95,14 @@ class HistorySyncCard extends StatelessWidget {
         : 'On · new records can sync to your private account.';
     return Card(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(17, 14, 12, 14),
+        padding: const EdgeInsets.fromLTRB(19, 18, 17, 18),
         child: Column(
           children: [
             Row(
               children: [
                 Container(
-                  width: 40,
-                  height: 40,
+                  width: 44,
+                  height: 44,
                   decoration: BoxDecoration(
                     color: AppColors.mistBlue,
                     borderRadius: BorderRadius.circular(14),
@@ -114,7 +114,7 @@ class HistorySyncCard extends StatelessWidget {
                     color: AppColors.primary,
                   ),
                 ),
-                const SizedBox(width: 11),
+                const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -123,7 +123,7 @@ class HistorySyncCard extends StatelessWidget {
                         'Optional cloud sync',
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 6),
                       Text(
                         status,
                         style: Theme.of(context).textTheme.bodySmall,
@@ -137,7 +137,7 @@ class HistorySyncCard extends StatelessWidget {
                 ),
               ],
             ),
-            const Divider(height: 20),
+            const Divider(height: 26),
             Row(
               children: [
                 const Icon(
@@ -145,7 +145,7 @@ class HistorySyncCard extends StatelessWidget {
                   size: 18,
                   color: AppColors.primary,
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     enabled
@@ -191,24 +191,24 @@ class AssessmentHistoryTile extends StatelessWidget {
     final date = record.completedAtUtc.toLocal();
     return EntranceAnimation(
       child: Card(
-        margin: const EdgeInsets.only(bottom: 10),
+        margin: const EdgeInsets.only(bottom: 14),
         child: ListTile(
-          contentPadding: const EdgeInsets.fromLTRB(14, 7, 4, 7),
+          contentPadding: const EdgeInsets.fromLTRB(17, 12, 8, 12),
           leading: CircleAvatar(
             backgroundColor: level.color.withValues(alpha: .12),
             child: Icon(level.icon, color: level.color),
           ),
           title: Text('${level.label} stress pattern'),
           subtitle: Padding(
-            padding: const EdgeInsets.only(top: 4),
+            padding: const EdgeInsets.only(top: 7),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('${_formatDate(date)} · ${_formatTime(date)}'),
-                const SizedBox(height: 4),
+                const SizedBox(height: 8),
                 Wrap(
-                  spacing: 7,
-                  runSpacing: 4,
+                  spacing: 9,
+                  runSpacing: 7,
                   children: [
                     _Tag(
                       label: record.prediction.isSimulated

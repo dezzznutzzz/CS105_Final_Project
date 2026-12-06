@@ -1,8 +1,10 @@
 import '../../../models/assessment_input.dart';
 import '../../../models/prediction_factor.dart';
+import '../../../models/prediction_explanation.dart';
 import '../../../models/prediction_result.dart';
 import '../../../models/stress_level.dart';
 import 'feature_engineering_service.dart';
+import 'prediction_explanation_service.dart';
 import 'onnx_model_service.dart';
 import 'prediction_service.dart';
 
@@ -17,6 +19,11 @@ class OnnxPredictionService implements PredictionService {
 
   final OnnxModelService _modelService;
   final FeatureEngineeringService _featureEngineering;
+  late final PredictionExplanationService _explanationService =
+      PredictionExplanationService(
+        modelService: _modelService,
+        featureEngineering: _featureEngineering,
+      );
   bool _predicting = false;
 
   @override
@@ -60,10 +67,29 @@ class OnnxPredictionService implements PredictionService {
         distribution[level] = probabilities[index];
       }
       final level = _levelFor(output.label);
+      PredictionExplanation? modelExplanation;
+      try {
+        modelExplanation = await _explanationService.explain(
+          input: input,
+          predictedClass: output.label,
+          baselineProbability: probabilities[predictedIndex],
+        );
+      } catch (_) {
+        // Keep the validated baseline prediction available if an optional
+        // sensitivity run fails; never substitute a fabricated explanation.
+        modelExplanation = PredictionExplanation(
+          method: PredictionExplanation.methodName,
+          baselineClass: output.label,
+          baselineProbability: probabilities[predictedIndex],
+          contributions: const [],
+          unavailableReason: 'Individual explanation could not be generated.',
+        );
+      }
       return PredictionResult(
         stressLevel: level,
         probabilityDistribution: distribution,
         explanations: _observations(input),
+        modelExplanation: modelExplanation,
         input: input,
         completedAt: DateTime.now().toUtc(),
         source: PredictionSource.onnx,
@@ -77,6 +103,48 @@ class OnnxPredictionService implements PredictionService {
     } catch (_) {
       throw const PredictionServiceException(
         'We could not prepare an on-device result. Your answers are preserved; please retry.',
+      );
+    } finally {
+      _predicting = false;
+    }
+  }
+
+  Future<PredictionExplanation> explainExisting(PredictionResult result) async {
+    if (result.isSimulated || result.probabilityDistribution == null) {
+      throw const PredictionServiceException(
+        'An individual ONNX explanation is not available for this result.',
+      );
+    }
+    if (_predicting) {
+      throw const PredictionServiceException(
+        'The model is busy. Please wait and retry.',
+      );
+    }
+    _predicting = true;
+    try {
+      final label = switch (result.stressLevel) {
+        StressLevel.high => 'High',
+        StressLevel.low => 'Low',
+        StressLevel.moderate => 'Moderate',
+      };
+      final probability = result.probabilityDistribution![result.stressLevel];
+      if (probability == null) {
+        throw const PredictionServiceException(
+          'The saved result does not contain its predicted-class probability.',
+        );
+      }
+      return await _explanationService.explain(
+        input: result.input,
+        predictedClass: label,
+        baselineProbability: probability,
+      );
+    } on PredictionServiceException {
+      rethrow;
+    } on OnnxModelException catch (error) {
+      throw PredictionServiceException(error.message);
+    } catch (_) {
+      throw const PredictionServiceException(
+        'The individual explanation could not be generated. Please retry.',
       );
     } finally {
       _predicting = false;

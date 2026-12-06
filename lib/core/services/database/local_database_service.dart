@@ -102,6 +102,21 @@ class LocalDatabaseService {
     );
   }
 
+  Future<void> replacePrediction(AssessmentRecord record) async {
+    final db = await database;
+    final changed = await db.update(
+      tableAssessments,
+      {
+        'record_json': record.predictionJson,
+        'modified_at_utc': record.modifiedAtUtc.toUtc().toIso8601String(),
+        'sync_status': record.syncStatus.name,
+      },
+      where: 'user_id = ? AND assessment_id = ? AND is_deleted = 0',
+      whereArgs: [record.userId, record.assessmentId],
+    );
+    if (changed != 1) throw StateError('Assessment record is unavailable.');
+  }
+
   Future<AssessmentRecord?> getRecord(
     String userId,
     String assessmentId,

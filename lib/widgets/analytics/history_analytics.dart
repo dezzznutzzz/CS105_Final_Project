@@ -40,15 +40,20 @@ class AssessmentActivityCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
+                flex: 10,
                 child: _MetricValue(label: 'Total', value: '${records.length}'),
               ),
+              const SizedBox(width: 12),
               Expanded(
+                flex: 13,
                 child: _MetricValue(
                   label: 'Latest',
                   value: latest?.prediction.stressLevel.label ?? '—',
                 ),
               ),
+              const SizedBox(width: 12),
               Expanded(
+                flex: 15,
                 child: _MetricValue(
                   label: 'Most frequent',
                   value: mostFrequent == null
@@ -61,7 +66,7 @@ class AssessmentActivityCard extends StatelessWidget {
             ],
           ),
           if (latest != null) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
@@ -152,7 +157,7 @@ class StressDistributionChart extends StatelessWidget {
               count: counts[level]!,
               total: records.length,
             ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
           Text(
             'Counts are categorical totals, not stress scores.',
             style: Theme.of(context).textTheme.bodySmall,
@@ -178,7 +183,7 @@ class _DistributionLegendRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final percentage = total == 0 ? 0 : (count / total * 100).round();
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
           Icon(level.icon, size: 19, color: level.color),
@@ -383,28 +388,28 @@ class _AnalyticsCard extends StatelessWidget {
   Widget build(BuildContext context) => Card(
     margin: EdgeInsets.zero,
     child: Padding(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Container(
-                width: 40,
-                height: 40,
+                width: 44,
+                height: 44,
                 decoration: BoxDecoration(
                   color: AppColors.mistBlue,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Icon(icon, color: AppColors.primary, size: 21),
               ),
-              const SizedBox(width: 11),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(title, style: Theme.of(context).textTheme.titleMedium),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 6),
                     Text(
                       subtitle,
                       style: Theme.of(context).textTheme.bodySmall,
@@ -414,7 +419,7 @@ class _AnalyticsCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 22),
           child,
         ],
       ),
@@ -432,18 +437,29 @@ class _MetricValue extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      AnimatedSwitcher(
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : const Duration(milliseconds: 250),
-        child: Text(
-          value,
-          key: ValueKey(value),
-          style: Theme.of(context).textTheme.titleLarge,
+      SizedBox(
+        height: 32,
+        child: AnimatedSwitcher(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 250),
+          child: SizedBox.expand(
+            key: ValueKey(value),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                value,
+                maxLines: 1,
+                softWrap: false,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+          ),
         ),
       ),
-      const SizedBox(height: 3),
-      Text(label, style: Theme.of(context).textTheme.bodySmall),
+      const SizedBox(height: 6),
+      Text(label, maxLines: 2, style: Theme.of(context).textTheme.bodySmall),
     ],
   );
 }

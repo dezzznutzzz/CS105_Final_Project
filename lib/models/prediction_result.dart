@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'assessment_input.dart';
 import 'prediction_factor.dart';
+import 'prediction_explanation.dart';
 import 'stress_level.dart';
 
 enum PredictionSource { mock, onnx }
@@ -18,6 +21,7 @@ class PredictionResult {
     this.simulatedClassDistribution,
     this.confidence,
     this.explanations = const [],
+    this.modelExplanation,
   }) {
     if (isSimulated != (source == PredictionSource.mock)) {
       throw ArgumentError('Prediction source and simulation flag must agree.');
@@ -54,11 +58,27 @@ class PredictionResult {
   final Map<StressLevel, double>? simulatedClassDistribution;
   final double? confidence;
   final List<PredictionFactor> explanations;
+  final PredictionExplanation? modelExplanation;
   final AssessmentInput input;
   final DateTime completedAt;
   final PredictionSource source;
   final String modelIdentifier;
   final bool isSimulated;
+
+  PredictionResult copyWith({PredictionExplanation? modelExplanation}) =>
+      PredictionResult(
+        stressLevel: stressLevel,
+        probabilityDistribution: probabilityDistribution,
+        simulatedClassDistribution: simulatedClassDistribution,
+        confidence: confidence,
+        explanations: explanations,
+        modelExplanation: modelExplanation ?? this.modelExplanation,
+        input: input,
+        completedAt: completedAt,
+        source: source,
+        modelIdentifier: modelIdentifier,
+        isSimulated: isSimulated,
+      );
 
   factory PredictionResult.fromRecordMap(Map<String, dynamic> map) {
     final inputMap = Map<String, dynamic>.from(map['input'] as Map);
@@ -87,6 +107,11 @@ class PredictionResult {
       ),
       confidence: (map['confidence'] as num?)?.toDouble(),
       explanations: factors,
+      modelExplanation: map['model_explanation'] == null
+          ? null
+          : PredictionExplanation.fromMap(
+              Map<String, dynamic>.from(map['model_explanation'] as Map),
+            ),
     );
   }
 
@@ -115,7 +140,14 @@ class PredictionResult {
           'explanation': factor.explanation,
         },
     ],
+    'model_explanation': modelExplanation?.toMap(),
   };
+
+  bool hasSamePredictionExceptExplanation(PredictionResult other) {
+    final left = toRecordMap()..['model_explanation'] = null;
+    final right = other.toRecordMap()..['model_explanation'] = null;
+    return jsonEncode(left) == jsonEncode(right);
+  }
 
   Map<String, double>? _serializeDistribution(
     Map<StressLevel, double>? distribution,

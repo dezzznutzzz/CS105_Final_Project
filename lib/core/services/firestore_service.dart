@@ -69,6 +69,15 @@ class FirestoreService {
     await document.set(data);
   }
 
+  Future<void> updateRemotePredictionExplanation(
+    AssessmentRecord record,
+  ) async {
+    await _assessmentCollection(record.userId).doc(record.assessmentId).update({
+      'record.model_explanation': record.prediction.modelExplanation?.toMap(),
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+  }
+
   Future<void> deleteRemoteAssessment(String uid, String assessmentId) async {
     await _assessmentCollection(uid).doc(assessmentId).delete();
   }
