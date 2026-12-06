@@ -1,6 +1,7 @@
 import '../../../models/assessment_input.dart';
 import '../../../models/prediction_factor.dart';
 import '../../../models/prediction_explanation.dart';
+import '../../../models/model_metadata.dart';
 import '../../../models/prediction_result.dart';
 import '../../../models/stress_level.dart';
 import 'feature_engineering_service.dart';
@@ -25,6 +26,104 @@ class OnnxPredictionService implements PredictionService {
         featureEngineering: _featureEngineering,
       );
   bool _predicting = false;
+  Object? _batchJobToken;
+
+  Future<ModelMetadata> get modelMetadata => _modelService.metadata;
+
+  Object beginBatchJob() {
+    if (_predicting) {
+      throw const PredictionServiceException(
+        'The model is busy. Wait for the current prediction and retry.',
+      );
+    }
+    final token = Object();
+    _predicting = true;
+    _batchJobToken = token;
+    return token;
+  }
+
+  Future<void> prepareBatchJob(Object token) async {
+    _verifyBatchToken(token);
+    await _modelService.prepare();
+  }
+
+  /// Baseline-only inference for a leased batch job; no explanation calls run.
+  Future<PredictionResult> predictBatchBaseline({
+    required Object token,
+    required AssessmentInput input,
+  }) async {
+    _verifyBatchToken(token);
+    return _predictBaselineUnlocked(input);
+  }
+
+  void endBatchJob(Object token) {
+    _verifyBatchToken(token);
+    _batchJobToken = null;
+    _predicting = false;
+  }
+
+  void _verifyBatchToken(Object token) {
+    if (!_predicting || !identical(_batchJobToken, token)) {
+      throw const PredictionServiceException(
+        'The batch inference session is no longer active.',
+      );
+    }
+  }
+
+  Future<PredictionResult> _predictBaselineUnlocked(
+    AssessmentInput input,
+  ) async {
+    try {
+      final features = _featureEngineering.buildFeatures(input);
+      final output = await _modelService.run(features);
+      final metadata = await _modelService.metadata;
+      final predictedIndex = metadata.outputClassOrder.indexOf(output.label);
+      final probabilities = output.probabilities;
+      if (predictedIndex < 0 || probabilities.length != 3) {
+        throw const PredictionServiceException(
+          'The model returned an unknown stress category.',
+        );
+      }
+      if (probabilities.any(
+            (probability) =>
+                !probability.isFinite || probability < 0 || probability > 1,
+          ) ||
+          (probabilities.reduce((a, b) => a + b) - 1).abs() > .001) {
+        throw const PredictionServiceException(
+          'The model returned invalid class probabilities.',
+        );
+      }
+      final largest = probabilities.reduce((a, b) => a > b ? a : b);
+      if ((probabilities[predictedIndex] - largest).abs() > 1e-5) {
+        throw const PredictionServiceException(
+          'The model label does not match its probability output.',
+        );
+      }
+      final distribution = <StressLevel, double>{};
+      for (var index = 0; index < metadata.outputClassOrder.length; index++) {
+        distribution[_levelFor(metadata.outputClassOrder[index])] =
+            probabilities[index];
+      }
+      return PredictionResult(
+        stressLevel: _levelFor(output.label),
+        probabilityDistribution: distribution,
+        explanations: _observations(input),
+        input: input,
+        completedAt: DateTime.now().toUtc(),
+        source: PredictionSource.onnx,
+        modelIdentifier: metadata.modelIdentifier,
+        isSimulated: false,
+      );
+    } on PredictionServiceException {
+      rethrow;
+    } on OnnxModelException catch (error) {
+      throw PredictionServiceException(error.message);
+    } catch (_) {
+      throw const PredictionServiceException(
+        'This record could not be evaluated by the on-device model.',
+      );
+    }
+  }
 
   @override
   Future<PredictionResult> predict(AssessmentInput input) async {

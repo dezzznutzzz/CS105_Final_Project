@@ -45,14 +45,17 @@ class _AssessmentBannerState extends State<AssessmentBanner>
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AppColors.primary, Color(0xFF4D9C8F), AppColors.secondary],
+          colors: dark
+              ? [AppColors.darkHeroStart, AppColors.darkHeroEnd]
+              : [AppColors.primary, const Color(0xFF216A66)],
           stops: [0, .68, 1],
         ),
         borderRadius: BorderRadius.circular(28),

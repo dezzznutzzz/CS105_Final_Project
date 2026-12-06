@@ -72,3 +72,20 @@ Phase 3: `dart format lib test` passed (18 files); `flutter analyze` passed. No 
 - The project owner reports physical Android scenarios for Low, Moderate, and High from Phase 9.2; they do not verify Phase 9.3 explanation values or UI behavior.
 - Manual checks: review all ten individual comparisons; check fixed predicted-class basis, percentage-point sign, omitted heart-rate/exercise handling, retry, local history persistence, Firestore explanation update after publishing rules, offline operation, scroll-triggered motion, reduced motion, text scaling, and small Android screens.
 - The project owner supplied the training facts after ML-team inspection of notebook/dataset artifacts; those files were not locally available, so no local artifact validation or claim of assistant inspection is made. The Python helper is under `assets/models/` but is not listed in `pubspec.yaml` assets.
+
+## Phase 10.1 verification — CSV batch prediction
+
+- `flutter pub get`: passed; added `csv` and `file_picker` dependencies.
+- `dart format lib test`: passed; 78 files checked, 0 changed on the final formatting pass.
+- `flutter analyze --no-pub`: passed with no issues.
+- Automated tests, app launch, Android build, and device checks were not run. The project owner will test on a physical Android phone.
+- Manual acceptance checklist: download and use the CSV template; import valid rows and files with malformed headers, values, quotes, and size/row-limit violations; confirm missing heart-rate/exercise values are accepted while target/protected fields are ignored; verify review/skip-invalid confirmation; process a mixed batch and confirm inference failures do not stop later rows; check progress and cancellation; filter/search result classes and inspect probabilities; export and verify the exported file contains no submitted feature values; sign out/change account and confirm batch data is cleared.
+
+## Phase 10.3 verification — dark theme and accessibility
+
+- `flutter pub get`: passed after adding `shared_preferences 2.5.6`.
+- `dart format lib test`: passed; 84 Dart files checked.
+- `flutter analyze --no-pub`: passed with no issues.
+- Automated tests, APK build, app launch, emulator/device checks, and physical-phone verification were not run as requested. Full WCAG conformance was not measured and is not claimed.
+- Manual Android acceptance: confirm saved Light/Dark/System selection after force-stop/restart and sign-out; ensure System follows Android setting changes; inspect both status/navigation bars and native splash/keyboard; check profile selector on narrow width and large text; inspect auth, five assessment steps, dialogs, results, history/detail, charts, About Model, batch import/results and system picker; verify stress labels remain visible without color; enable Android Remove animations and review key transitions; check contrast/readability and overflow at increased system font sizes.
+

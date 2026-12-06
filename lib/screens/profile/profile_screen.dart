@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/controllers/theme_controller_scope.dart';
 import '../../core/services/auth_service.dart';
 import '../../core/services/firestore_service.dart';
 import '../../models/user_profile.dart';
@@ -10,6 +11,13 @@ import '../../widgets/entrance_animation.dart';
 import '../../widgets/profile/profile_header.dart';
 import '../../widgets/profile/profile_menu_tile.dart';
 import '../../widgets/profile/profile_section.dart';
+import '../../widgets/settings/appearance_settings_sheet.dart';
+
+String _themeModeLabel(ThemeMode mode) => switch (mode) {
+  ThemeMode.light => 'Light',
+  ThemeMode.dark => 'Dark',
+  ThemeMode.system => 'System default',
+};
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, required this.profile});
@@ -132,7 +140,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       useSafeArea: true,
       isScrollControlled: true,
       showDragHandle: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -265,6 +273,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     title: 'Privacy information',
                     subtitle: 'How account information is used',
                     onTap: _showPrivacy,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 22),
+            EntranceAnimation(
+              delay: const Duration(milliseconds: 185),
+              child: ProfileSection(
+                title: 'Preferences',
+                children: [
+                  AnimatedBuilder(
+                    animation: ThemeControllerScope.of(context),
+                    builder: (context, _) => ProfileMenuTile(
+                      icon: Icons.palette_outlined,
+                      title: 'Appearance',
+                      subtitle:
+                          'Customize how StressLens looks · ${_themeModeLabel(ThemeControllerScope.of(context).mode)}',
+                      onTap: () => showAppearanceSettingsSheet(context),
+                    ),
                   ),
                 ],
               ),

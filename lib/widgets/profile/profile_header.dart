@@ -12,16 +12,19 @@ class ProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final name = profile.fullName.trim().isEmpty
         ? 'StressLens student'
         : profile.fullName.trim();
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AppColors.primary, Color(0xFF65A99A)],
+          colors: dark
+              ? [AppColors.darkHeroStart, AppColors.darkHeroEnd]
+              : [AppColors.primary, const Color(0xFF216A66)],
         ),
         borderRadius: BorderRadius.circular(28),
         boxShadow: [
@@ -50,11 +53,11 @@ class ProfileHeader extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 34,
-                  backgroundColor: Colors.white.withValues(alpha: .92),
+                  backgroundColor: colors.surface,
                   child: Text(
                     _initials(name),
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: AppColors.primary,
+                      color: colors.primary,
                       fontSize: 22,
                     ),
                   ),

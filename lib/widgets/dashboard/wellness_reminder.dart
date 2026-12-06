@@ -18,10 +18,10 @@ class WellnessReminder extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(9),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .65),
+              color: colors.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(Icons.spa_outlined, color: colors.onSecondaryContainer),
+            child: Icon(Icons.spa_outlined, color: colors.onSurface),
           ),
           const SizedBox(width: 12),
           Expanded(

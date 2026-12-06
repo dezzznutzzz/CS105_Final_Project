@@ -126,6 +126,7 @@ class _IntroScreenState extends State<_IntroScreen>
   @override
   Widget build(BuildContext context) {
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final content = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -153,11 +154,13 @@ class _IntroScreenState extends State<_IntroScreen>
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [AppColors.primary, AppColors.secondary],
+            colors: dark
+                ? [AppColors.darkHeroStart, AppColors.darkHeroEnd]
+                : [AppColors.primary, const Color(0xFF216A66)],
           ),
         ),
         child: Center(

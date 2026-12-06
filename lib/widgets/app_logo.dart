@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../core/constants/app_constants.dart';
-import '../core/theme/app_colors.dart';
 
 class AppLogo extends StatelessWidget {
   const AppLogo({super.key, this.showTagline = true});
@@ -11,6 +10,7 @@ class AppLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final colors = Theme.of(context).colorScheme;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -18,15 +18,15 @@ class AppLogo extends StatelessWidget {
         Container(
           width: 68,
           height: 68,
-          decoration: const BoxDecoration(
-            color: AppColors.mistBlue,
+          decoration: BoxDecoration(
+            color: colors.secondaryContainer,
             shape: BoxShape.circle,
           ),
           alignment: Alignment.center,
-          child: const Icon(
+          child: Icon(
             Icons.self_improvement_rounded,
             size: 38,
-            color: AppColors.primary,
+            color: colors.primary,
             semanticLabel: 'StressLens wellness icon',
           ),
         ),

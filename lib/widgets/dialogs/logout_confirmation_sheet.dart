@@ -7,7 +7,7 @@ Future<bool> showLogoutConfirmationSheet(BuildContext context) async {
     useSafeArea: true,
     isScrollControlled: true,
     showDragHandle: true,
-    backgroundColor: Colors.white,
+    backgroundColor: Theme.of(context).colorScheme.surface,
     barrierColor: Colors.black.withValues(alpha: .42),
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(30)),

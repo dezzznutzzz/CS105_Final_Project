@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
+import '../../core/theme/stresslens_theme_extension.dart';
 import '../../models/prediction_explanation.dart';
 import '../../models/feature_contribution.dart';
 
@@ -29,10 +29,10 @@ class _PredictionExplanationCardState extends State<PredictionExplanationCard> {
     final explanation = widget.explanation;
     return Card(
       elevation: 0,
-      color: Colors.white,
+      color: Theme.of(context).colorScheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24),
-        side: const BorderSide(color: AppColors.mistBlue),
+        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -48,7 +48,7 @@ class _PredictionExplanationCardState extends State<PredictionExplanationCard> {
                     'What influenced your result?',
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: AppColors.primaryText,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                 ),
@@ -198,7 +198,12 @@ class _ContributionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final positive = factor.probabilityDifference >= 0;
     final magnitude = factor.probabilityDifference.abs();
-    final color = positive ? AppColors.primary : const Color(0xFF9B6E27);
+    final themeColors = Theme.of(context).extension<StressLensThemeExtension>();
+    final color = positive
+        ? themeColors?.positiveContribution ??
+              Theme.of(context).colorScheme.primary
+        : themeColors?.negativeContribution ??
+              Theme.of(context).colorScheme.tertiary;
     final width = maxMagnitude == 0 ? 0.0 : magnitude / maxMagnitude;
     final points = (factor.probabilityDifference * 100).abs();
     return Padding(
@@ -235,13 +240,17 @@ class _ContributionRow extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
             child: TweenAnimationBuilder<double>(
               tween: Tween(begin: 0, end: width),
-              duration: const Duration(milliseconds: 500),
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 500),
               curve: Curves.easeOutCubic,
               builder: (context, value, _) => LinearProgressIndicator(
                 value: value,
                 minHeight: 7,
                 color: color,
-                backgroundColor: AppColors.background,
+                backgroundColor: Theme.of(
+                  context,
+                ).colorScheme.surfaceContainerHighest,
               ),
             ),
           ),
@@ -282,11 +291,19 @@ class _ContributionLegend extends StatelessWidget {
     children: [
       _LegendChip(
         label: 'Raises $predictedClass probability',
-        color: AppColors.primary,
+        color:
+            Theme.of(
+              context,
+            ).extension<StressLensThemeExtension>()?.positiveContribution ??
+            Theme.of(context).colorScheme.primary,
       ),
       _LegendChip(
         label: 'Lowers $predictedClass probability',
-        color: Color(0xFF9B6E27),
+        color:
+            Theme.of(
+              context,
+            ).extension<StressLensThemeExtension>()?.negativeContribution ??
+            Theme.of(context).colorScheme.tertiary,
       ),
     ],
   );
@@ -317,9 +334,9 @@ class _IconBadge extends StatelessWidget {
     width: 42,
     height: 42,
     decoration: BoxDecoration(
-      color: AppColors.secondary.withValues(alpha: .24),
+      color: Theme.of(context).colorScheme.secondaryContainer,
       borderRadius: BorderRadius.circular(14),
     ),
-    child: Icon(icon, color: AppColors.primary),
+    child: Icon(icon, color: Theme.of(context).colorScheme.primary),
   );
 }

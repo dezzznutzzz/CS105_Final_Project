@@ -95,8 +95,8 @@ class _RecentAssessmentTile extends StatelessWidget {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
       leading: CircleAvatar(
-        backgroundColor: level.color.withValues(alpha: .12),
-        child: Icon(level.icon, color: level.color),
+        backgroundColor: level.colorFor(context).withValues(alpha: .12),
+        child: Icon(level.icon, color: level.colorFor(context)),
       ),
       title: Text('${level.label} stress pattern'),
       subtitle: Text(

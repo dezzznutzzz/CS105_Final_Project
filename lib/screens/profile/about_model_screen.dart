@@ -4,6 +4,7 @@ import '../../core/constants/app_constants.dart';
 import '../../core/constants/model_training_info.dart';
 import '../../core/services/prediction/onnx_model_service.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/stresslens_theme_extension.dart';
 import '../../models/model_metadata.dart';
 import '../../widgets/about_model/model_info_components.dart';
 import '../../widgets/about_model/reveal_on_scroll.dart';
@@ -29,7 +30,7 @@ class _AboutModelScreenState extends State<AboutModelScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.background,
+    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     body: SafeArea(
       child: FutureBuilder<ModelMetadata>(
         future: _metadata,
@@ -195,7 +196,7 @@ class _AboutModelScreenState extends State<AboutModelScreen> {
                           'Stress\nprediction',
                           style: Theme.of(context).textTheme.headlineSmall
                               ?.copyWith(
-                                color: Colors.white,
+                                color: Theme.of(context).colorScheme.surface,
                                 fontWeight: FontWeight.w700,
                                 height: 1.08,
                                 letterSpacing: -.3,
@@ -227,7 +228,7 @@ class _AboutModelScreenState extends State<AboutModelScreen> {
                     color: Colors.white.withValues(alpha: .18),
                   ),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
@@ -239,7 +240,7 @@ class _AboutModelScreenState extends State<AboutModelScreen> {
                     Text(
                       'ON-DEVICE  ·  v1.0.8',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                         fontSize: 9,
                         fontWeight: FontWeight.w700,
                         letterSpacing: .2,
@@ -437,14 +438,16 @@ class _AboutModelScreenState extends State<AboutModelScreen> {
               title: Text(
                 'Tuned cross-validation comparison',
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: AppColors.primaryText,
+                  color: Theme.of(context).colorScheme.onSurface,
                   fontWeight: FontWeight.w600,
                 ),
               ),
               subtitle: Text(
                 'Macro F1 scores; voting and stacking were nearly tied',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.primaryText.withValues(alpha: .68),
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onSurface.withValues(alpha: .68),
                   height: 1.35,
                 ),
               ),
@@ -462,7 +465,9 @@ class _AboutModelScreenState extends State<AboutModelScreen> {
                   child: Text(
                     'Source: final training notebook, cell 51 saved output. Voting was selected with a 0.0002 higher macro F1 than stacking; this small difference is not overwhelming superiority.',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.primaryText.withValues(alpha: .68),
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onSurface.withValues(alpha: .68),
                       height: 1.45,
                     ),
                   ),
@@ -526,7 +531,9 @@ class _AboutModelScreenState extends State<AboutModelScreen> {
           Text(
             'These dataset-level results are not the probability that an individual prediction is correct.',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: AppColors.primaryText.withValues(alpha: .78),
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: .78),
               height: 1.45,
             ),
           ),
@@ -601,15 +608,15 @@ class _AboutModelScreenState extends State<AboutModelScreen> {
             child: ExpansionTile(
               tilePadding: EdgeInsets.zero,
               childrenPadding: const EdgeInsets.only(bottom: 8),
-              leading: const Icon(
+              leading: Icon(
                 Icons.functions_rounded,
-                color: AppColors.primary,
+                color: Theme.of(context).colorScheme.primary,
               ),
               title: Text(
                 'Four engineered features',
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: AppColors.primaryText,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               subtitle: Text(
@@ -666,7 +673,9 @@ class _AboutModelScreenState extends State<AboutModelScreen> {
                   child: Text(
                     'Age and sex are kept in assessment review and history, but are excluded from model inputs.',
                     style: TextStyle(
-                      color: AppColors.primaryText.withValues(alpha: .64),
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onSurface.withValues(alpha: .64),
                       fontSize: 12,
                       height: 1.45,
                     ),
@@ -694,7 +703,9 @@ class _AboutModelScreenState extends State<AboutModelScreen> {
           Text(
             'Permutation importance is the mean decrease in held-out macro F1 when one feature is shuffled. It is a global, model-wide measure, not a percentage of stress and not a causal or individual contribution.',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: AppColors.primaryText.withValues(alpha: .78),
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: .78),
               height: 1.5,
             ),
           ),
@@ -715,7 +726,9 @@ class _AboutModelScreenState extends State<AboutModelScreen> {
           Text(
             'This global permutation chart is distinct from “What influenced your result?”, which uses single-assessment reference-value occlusion.',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: AppColors.primaryText.withValues(alpha: .68),
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: .68),
               height: 1.45,
             ),
           ),
@@ -878,7 +891,9 @@ class _AboutModelScreenState extends State<AboutModelScreen> {
           Text(
             'The training data is synthetic, the model can make incorrect classifications, and performance may not generalize to real student populations. Predictions and individual explanations are not clinical findings or diagnosis. Reference-value effects are non-causal sensitivity estimates.',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: AppColors.primaryText.withValues(alpha: .78),
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: .78),
               height: 1.5,
             ),
           ),
@@ -889,7 +904,7 @@ class _AboutModelScreenState extends State<AboutModelScreen> {
               'Technical details and unverified items',
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.w600,
-                color: AppColors.primaryText,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
             children:
@@ -939,14 +954,14 @@ class _AboutModelScreenState extends State<AboutModelScreen> {
   Widget _footer(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(vertical: 26, horizontal: 18),
     decoration: BoxDecoration(
-      color: AppColors.mistBlue,
+      color: Theme.of(context).colorScheme.secondaryContainer,
       borderRadius: BorderRadius.circular(26),
     ),
     child: Column(
       children: [
-        const Icon(
+        Icon(
           Icons.self_improvement_rounded,
-          color: AppColors.primary,
+          color: Theme.of(context).colorScheme.primary,
           size: 34,
         ),
         const SizedBox(height: 8),
@@ -1014,9 +1029,9 @@ class _ModelIllustration extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.hub_rounded,
-                  color: AppColors.primaryText,
+                  color: Theme.of(context).colorScheme.onSurface,
                   size: 23,
                 ),
               ),
@@ -1066,8 +1081,8 @@ class _HeroModelTag extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.surface,
             fontSize: 9,
             fontFamily: 'monospace',
             fontWeight: FontWeight.w800,
@@ -1170,7 +1185,9 @@ class _FeatureGroup extends StatelessWidget {
                 offset: const Offset(0, 7),
               ),
               BoxShadow(
-                color: AppColors.primaryText.withValues(alpha: .025),
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: .025),
                 blurRadius: 14,
                 offset: const Offset(0, 4),
               ),
@@ -1209,7 +1226,11 @@ class _FeatureGroup extends StatelessWidget {
                           ),
                         ],
                       ),
-                      child: Icon(icon, color: Colors.white, size: 24),
+                      child: Icon(
+                        icon,
+                        color: Theme.of(context).colorScheme.surface,
+                        size: 24,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -1232,7 +1253,7 @@ class _FeatureGroup extends StatelessWidget {
                           title,
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(
-                                color: AppColors.primaryText,
+                                color: Theme.of(context).colorScheme.onSurface,
                                 fontWeight: FontWeight.w600,
                               ),
                         ),
@@ -1262,7 +1283,9 @@ class _FeatureGroup extends StatelessWidget {
                   Text(
                     category,
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppColors.primaryText.withValues(alpha: .57),
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onSurface.withValues(alpha: .57),
                       letterSpacing: .65,
                       fontWeight: FontWeight.w600,
                     ),
@@ -1344,14 +1367,16 @@ class _FeatureDescription extends StatelessWidget {
           name,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
             fontWeight: FontWeight.w600,
-            color: AppColors.primaryText,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
         ),
         const SizedBox(height: 3),
         Text(
           detail,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: AppColors.primaryText.withValues(alpha: .76),
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: .76),
             height: 1.45,
           ),
         ),
@@ -1418,9 +1443,9 @@ class _TimelineStep extends StatelessWidget {
           ),
           child: Text(
             number,
-            style: const TextStyle(
+            style: TextStyle(
               fontWeight: FontWeight.w800,
-              color: AppColors.primaryText,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
         ),
@@ -1488,7 +1513,7 @@ class _InfoPill extends StatelessWidget {
           Text(
             text,
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: AppColors.primaryText,
+              color: Theme.of(context).colorScheme.onSurface,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -1514,7 +1539,7 @@ class _CountStat extends StatelessWidget {
     width: 128,
     padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 12),
     decoration: BoxDecoration(
-      color: AppColors.background,
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
       borderRadius: BorderRadius.circular(17),
     ),
     child: Column(
@@ -1534,7 +1559,7 @@ class _CountStat extends StatelessWidget {
               display,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w800,
-                color: AppColors.primary,
+                color: Theme.of(context).colorScheme.primary,
               ),
             );
           },
@@ -1600,7 +1625,10 @@ class _DatasetFactCard extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 colors: animate
                     ? [AppColors.primary, AppColors.secondary]
-                    : [AppColors.mistBlue, AppColors.mistBlue],
+                    : [
+                        Theme.of(context).colorScheme.outlineVariant,
+                        Theme.of(context).colorScheme.outlineVariant,
+                      ],
               ),
             ),
           ),
@@ -1624,7 +1652,11 @@ class _DatasetFactCard extends StatelessWidget {
                   color: AppColors.secondary.withValues(alpha: .24),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(fact.icon, color: AppColors.primary, size: 21),
+                child: Icon(
+                  fact.icon,
+                  color: Theme.of(context).colorScheme.primary,
+                  size: 21,
+                ),
               ),
             ),
           ),
@@ -1636,7 +1668,7 @@ class _DatasetFactCard extends StatelessWidget {
                 Text(
                   fact.category,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: AppColors.primary,
+                    color: Theme.of(context).colorScheme.primary,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.05,
                     fontFamily: 'monospace',
@@ -1647,14 +1679,16 @@ class _DatasetFactCard extends StatelessWidget {
                   fact.title,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primaryText,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 const SizedBox(height: 5),
                 Text(
                   fact.body,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.primaryText.withValues(alpha: .82),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.onSurface.withValues(alpha: .82),
                     height: 1.45,
                   ),
                 ),
@@ -1691,7 +1725,24 @@ class _ClassDistributionChart extends StatelessWidget {
               children: [
                 CustomPaint(
                   size: const Size.square(128),
-                  painter: _ClassDistributionPainter(progress),
+                  painter: _ClassDistributionPainter(
+                    progress,
+                    Theme.of(context).colorScheme.surfaceContainerHighest,
+                    [
+                      Theme.of(
+                            context,
+                          ).extension<StressLensThemeExtension>()?.lowStress ??
+                          AppColors.lowStress,
+                      Theme.of(context)
+                              .extension<StressLensThemeExtension>()
+                              ?.moderateStress ??
+                          AppColors.moderateStress,
+                      Theme.of(
+                            context,
+                          ).extension<StressLensThemeExtension>()?.highStress ??
+                          AppColors.highStress,
+                    ],
+                  ),
                 ),
                 Column(
                   mainAxisSize: MainAxisSize.min,
@@ -1700,13 +1751,15 @@ class _ClassDistributionChart extends StatelessWidget {
                       '2,200',
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,
-                        color: AppColors.primaryText,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                     Text(
                       'records',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: AppColors.primaryText.withValues(alpha: .7),
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: .7),
                       ),
                     ),
                   ],
@@ -1723,7 +1776,9 @@ class _ClassDistributionChart extends StatelessWidget {
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.2,
-                color: AppColors.primaryText.withValues(alpha: .65),
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: .65),
                 fontFamily: 'monospace',
               ),
             ),
@@ -1789,7 +1844,7 @@ class _ClassLegendRow extends StatelessWidget {
             '$count  ·  ${(share.share * 100).round()}%',
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
               fontWeight: FontWeight.w700,
-              color: AppColors.primaryText,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
         ],
@@ -1799,9 +1854,15 @@ class _ClassLegendRow extends StatelessWidget {
 }
 
 class _ClassDistributionPainter extends CustomPainter {
-  const _ClassDistributionPainter(this.progress);
+  const _ClassDistributionPainter(
+    this.progress,
+    this.trackColor,
+    this.classColors,
+  );
 
   final double progress;
+  final Color trackColor;
+  final List<Color> classColors;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1809,16 +1870,11 @@ class _ClassDistributionPainter extends CustomPainter {
     final radius = size.shortestSide / 2 - 10;
     final rect = Rect.fromCircle(center: center, radius: radius);
     final track = Paint()
-      ..color = AppColors.background
+      ..color = trackColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = 15;
     canvas.drawCircle(center, radius, track);
 
-    final colors = [
-      AppColors.lowStress,
-      AppColors.moderateStress,
-      AppColors.highStress,
-    ];
     var start = -1.57079632679;
     for (
       var index = 0;
@@ -1828,7 +1884,7 @@ class _ClassDistributionPainter extends CustomPainter {
       final share = ModelTrainingInfo.classDistribution[index].share;
       final sweep = 6.28318530718 * share * progress;
       final paint = Paint()
-        ..color = colors[index]
+        ..color = classColors[index]
         ..style = PaintingStyle.stroke
         ..strokeWidth = 15
         ..strokeCap = StrokeCap.round;
@@ -1840,7 +1896,9 @@ class _ClassDistributionPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _ClassDistributionPainter oldDelegate) =>
-      oldDelegate.progress != progress;
+      oldDelegate.progress != progress ||
+      oldDelegate.trackColor != trackColor ||
+      oldDelegate.classColors != classColors;
 }
 
 class _VotingFlowDiagram extends StatelessWidget {
@@ -1861,7 +1919,9 @@ class _VotingFlowDiagram extends StatelessWidget {
               fontFamily: 'monospace',
               letterSpacing: 1.2,
               fontWeight: FontWeight.w800,
-              color: AppColors.primaryText.withValues(alpha: .68),
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: .68),
             ),
           ),
         ),
@@ -1883,7 +1943,14 @@ class _VotingFlowDiagram extends StatelessWidget {
                           : const Duration(milliseconds: 1350),
                       curve: Curves.easeInOutCubic,
                       builder: (context, progress, _) => CustomPaint(
-                        painter: _VotingFlowPainter(progress: progress),
+                        painter: _VotingFlowPainter(
+                          progress: progress,
+                          colors: [
+                            Theme.of(context).colorScheme.primary,
+                            Theme.of(context).colorScheme.secondary,
+                            Theme.of(context).colorScheme.tertiary,
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -1926,9 +1993,9 @@ class _VotingFlowDiagram extends StatelessWidget {
                         ),
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.hub_rounded,
-                              color: Colors.white,
+                              color: Theme.of(context).colorScheme.surface,
                               size: 22,
                             ),
                             const SizedBox(width: 9),
@@ -1943,17 +2010,21 @@ class _VotingFlowDiagram extends StatelessWidget {
                                         .textTheme
                                         .labelLarge
                                         ?.copyWith(
-                                          color: Colors.white,
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.surface,
                                           fontWeight: FontWeight.w800,
                                           letterSpacing: .65,
                                         ),
                                   ),
-                                  const Text(
+                                  Text(
                                     'equal-weight probabilities',
                                     maxLines: 2,
                                     softWrap: true,
                                     style: TextStyle(
-                                      color: Colors.white,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.surface,
                                       fontSize: 11,
                                       height: 1.25,
                                     ),
@@ -1976,14 +2047,18 @@ class _VotingFlowDiagram extends StatelessWidget {
           'Three model outputs converge into one class prediction.',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: AppColors.primaryText.withValues(alpha: .75),
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: .75),
           ),
         ),
         const SizedBox(height: 5),
         Text(
           'Application model label · version 1.0.8',
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: AppColors.primaryText.withValues(alpha: .6),
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: .6),
           ),
         ),
       ],
@@ -2022,12 +2097,16 @@ class _FlowInputNode extends StatelessWidget {
           height: 36,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: Theme.of(context).colorScheme.surface,
             borderRadius: BorderRadius.circular(13),
-            border: Border.all(color: AppColors.mistBlue),
+            border: Border.all(
+              color: Theme.of(context).colorScheme.outlineVariant,
+            ),
             boxShadow: [
               BoxShadow(
-                color: AppColors.primaryText.withValues(alpha: .08),
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: .08),
                 blurRadius: 10,
                 offset: const Offset(0, 3),
               ),
@@ -2036,7 +2115,7 @@ class _FlowInputNode extends StatelessWidget {
           child: Text(
             label,
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: AppColors.primary,
+              color: Theme.of(context).colorScheme.primary,
               fontWeight: FontWeight.w800,
               fontFamily: 'monospace',
             ),
@@ -2048,9 +2127,10 @@ class _FlowInputNode extends StatelessWidget {
 }
 
 class _VotingFlowPainter extends CustomPainter {
-  const _VotingFlowPainter({required this.progress});
+  const _VotingFlowPainter({required this.progress, required this.colors});
 
   final double progress;
+  final List<Color> colors;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -2066,7 +2146,7 @@ class _VotingFlowPainter extends CustomPainter {
       final metric = path.computeMetrics().first;
       final endOffset = metric.length * amount;
       final visiblePath = metric.extractPath(0, endOffset);
-      final color = index == 1 ? AppColors.primary : const Color(0xFF6FA99B);
+      final color = colors[index];
       final glow = Paint()
         ..color = color.withValues(alpha: .14)
         ..style = PaintingStyle.stroke
@@ -2094,5 +2174,5 @@ class _VotingFlowPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _VotingFlowPainter oldDelegate) =>
-      oldDelegate.progress != progress;
+      oldDelegate.progress != progress || oldDelegate.colors != colors;
 }

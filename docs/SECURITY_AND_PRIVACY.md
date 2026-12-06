@@ -13,3 +13,12 @@
 - Local SQLite remains unencrypted. Optional Firestore sync includes the explanation only when the existing cloud-sync consent is enabled.
 - Updated `firestore.rules` permits only the optional explanation field to change on an existing owner record; prediction inputs/classification remain fixed. The rules have not been deployed or emulator-validated. The project owner must publish the updated rules before cloud retry updates can succeed.
 - ONNX inference and occlusion comparisons use the local model/session and do not send requests to an external prediction service.
+
+## Phase 10.1 batch CSV data
+
+- A selected CSV is parsed in memory and limited to 2 MiB/500 data rows. The feature does not save a copy of the imported file or write imported rows to SQLite, personal history, dashboard totals, or Firestore.
+- Batch predictions, validation issues, and raw fields are held by the active batch route only. Signing out or changing the authenticated UID removes the batch route; leaving the results route clears its in-memory batch data.
+- Baseline predictions reuse the local ONNX session. No external inference endpoint, cloud upload, or automatic per-row explanation is used.
+- Export includes row ID, row number, status, predicted class/probabilities, error, model identifier, and prediction timestamp; it omits original assessment answers. Formula-like user-controlled text is prefixed before CSV encoding.
+- The user selects a save destination through the Android document picker. An exported file may still contain row identifiers and predictions, so the user must handle it responsibly. Unexported in-memory results require confirmation before leaving.
+- The synthetic template contains no personal records. The target `stress_level` is ignored and not retained as an input value.

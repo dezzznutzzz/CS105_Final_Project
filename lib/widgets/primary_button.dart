@@ -19,6 +19,8 @@ class PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(18);
+    final colors = Theme.of(context).colorScheme;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return Semantics(
       button: true,
       enabled: !isLoading,
@@ -27,10 +29,15 @@ class PrimaryButton extends StatelessWidget {
         borderRadius: radius,
         child: Ink(
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
-              colors: [AppColors.primary, Color(0xFF216A66)],
+              colors: [
+                colors.primary,
+                Theme.of(context).brightness == Brightness.dark
+                    ? Color.lerp(colors.primary, AppColors.secondary, .12)!
+                    : const Color(0xFF216A66),
+              ],
             ),
             borderRadius: radius,
             boxShadow: [
@@ -50,25 +57,29 @@ class PrimaryButton extends StatelessWidget {
               height: 56,
               child: Center(
                 child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 220),
+                  duration: reduceMotion
+                      ? Duration.zero
+                      : const Duration(milliseconds: 220),
                   switchInCurve: Curves.easeOutCubic,
                   switchOutCurve: Curves.easeInCubic,
                   child: isLoading
-                      ? const SizedBox(
+                      ? SizedBox(
                           key: ValueKey('loading'),
                           width: 21,
                           height: 21,
                           child: CircularProgressIndicator(
                             strokeWidth: 2.2,
-                            valueColor: AlwaysStoppedAnimation(Colors.white),
+                            valueColor: AlwaysStoppedAnimation(
+                              colors.onPrimary,
+                            ),
                           ),
                         )
                       : icon == null
                       ? Text(
                           label,
                           key: ValueKey(label),
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: colors.onPrimary,
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                             letterSpacing: .15,
@@ -78,12 +89,12 @@ class PrimaryButton extends StatelessWidget {
                           key: ValueKey(label),
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(icon, size: 20, color: Colors.white),
+                            Icon(icon, size: 20, color: colors.onPrimary),
                             const SizedBox(width: 8),
                             Text(
                               label,
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: colors.onPrimary,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),

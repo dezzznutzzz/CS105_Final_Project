@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../core/repositories/assessment_repository.dart';
-import '../../core/theme/app_colors.dart';
 import '../../models/assessment_record.dart';
 import '../../models/assessment_statistics.dart';
 import '../../models/user_profile.dart';
 import '../../widgets/dashboard/assessment_banner.dart';
+import '../../widgets/dashboard/batch_prediction_card.dart';
 import '../../widgets/dashboard/overview_card.dart';
 import '../../widgets/dashboard/recent_assessments.dart';
 import '../../widgets/dashboard/wellness_reminder.dart';
@@ -18,6 +18,7 @@ class DashboardScreen extends StatefulWidget {
     super.key,
     required this.profile,
     required this.onStartAssessment,
+    required this.onOpenBatchPrediction,
     required this.onOpenHistory,
     required this.onOpenProfile,
     required this.userId,
@@ -26,6 +27,7 @@ class DashboardScreen extends StatefulWidget {
 
   final UserProfile profile;
   final VoidCallback onStartAssessment;
+  final VoidCallback onOpenBatchPrediction;
   final VoidCallback onOpenHistory;
   final VoidCallback onOpenProfile;
   final String userId;
@@ -123,13 +125,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           Container(
                             width: 42,
                             height: 42,
-                            decoration: const BoxDecoration(
-                              color: AppColors.mistBlue,
+                            decoration: BoxDecoration(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.secondaryContainer,
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.self_improvement_rounded,
-                              color: AppColors.primary,
+                              color: Theme.of(context).colorScheme.primary,
                             ),
                           ),
                           const SizedBox(width: 10),
@@ -157,6 +161,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         delay: const Duration(milliseconds: 80),
                         child: AssessmentBanner(
                           onStart: widget.onStartAssessment,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      EntranceAnimation(
+                        delay: const Duration(milliseconds: 120),
+                        child: BatchPredictionCard(
+                          onTap: widget.onOpenBatchPrediction,
                         ),
                       ),
                       const SizedBox(height: 28),

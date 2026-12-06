@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
 import '../../models/assessment_record.dart';
 import '../../models/assessment_sync_status.dart';
 import '../entrance_animation.dart';
@@ -31,14 +30,14 @@ class HistoryEmptyState extends StatelessWidget {
             Container(
               width: 88,
               height: 88,
-              decoration: const BoxDecoration(
-                color: AppColors.mistBlue,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.secondaryContainer,
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 filtered ? Icons.filter_alt_off_rounded : Icons.history_rounded,
                 size: 40,
-                color: AppColors.primary,
+                color: Theme.of(context).colorScheme.primary,
               ),
             ),
             const SizedBox(height: 17),
@@ -104,14 +103,14 @@ class HistorySyncCard extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: AppColors.mistBlue,
+                    color: Theme.of(context).colorScheme.secondaryContainer,
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Icon(
                     enabled
                         ? Icons.cloud_done_outlined
                         : Icons.cloud_off_outlined,
-                    color: AppColors.primary,
+                    color: Theme.of(context).colorScheme.primary,
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -140,10 +139,10 @@ class HistorySyncCard extends StatelessWidget {
             const Divider(height: 26),
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.lock_outline_rounded,
                   size: 18,
-                  color: AppColors.primary,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -195,8 +194,8 @@ class AssessmentHistoryTile extends StatelessWidget {
         child: ListTile(
           contentPadding: const EdgeInsets.fromLTRB(17, 12, 8, 12),
           leading: CircleAvatar(
-            backgroundColor: level.color.withValues(alpha: .12),
-            child: Icon(level.icon, color: level.color),
+            backgroundColor: level.colorFor(context).withValues(alpha: .12),
+            child: Icon(level.icon, color: level.colorFor(context)),
           ),
           title: Text('${level.label} stress pattern'),
           subtitle: Padding(
@@ -264,11 +263,13 @@ class HistoryFilterChip extends StatelessWidget {
     selected: selected,
     onSelected: (_) => onSelected(),
     avatar: color == null ? null : CircleAvatar(backgroundColor: color),
-    selectedColor: AppColors.mistBlue,
-    checkmarkColor: AppColors.primary,
+    selectedColor: Theme.of(context).colorScheme.secondaryContainer,
+    checkmarkColor: Theme.of(context).colorScheme.primary,
     shape: StadiumBorder(
       side: BorderSide(
-        color: selected ? AppColors.primary : AppColors.mistBlue,
+        color: selected
+            ? Theme.of(context).colorScheme.primary
+            : Theme.of(context).colorScheme.secondaryContainer,
       ),
     ),
   );
@@ -283,9 +284,11 @@ class _Tag extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
     decoration: BoxDecoration(
-      color: AppColors.background,
+      color: Theme.of(context).colorScheme.surface,
       borderRadius: BorderRadius.circular(30),
-      border: Border.all(color: AppColors.mistBlue),
+      border: Border.all(
+        color: Theme.of(context).colorScheme.secondaryContainer,
+      ),
     ),
     child: Text(label, style: Theme.of(context).textTheme.labelSmall),
   );

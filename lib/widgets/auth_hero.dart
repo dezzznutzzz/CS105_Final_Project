@@ -13,14 +13,17 @@ class AuthHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final height = compact ? 188.0 : 218.0;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: double.infinity,
       height: height,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AppColors.primary, AppColors.secondary],
+          colors: dark
+              ? [AppColors.darkHeroStart, AppColors.darkHeroEnd]
+              : [AppColors.primary, const Color(0xFF216A66)],
         ),
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
       ),

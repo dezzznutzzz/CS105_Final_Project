@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
+import '../../core/theme/stresslens_theme_extension.dart';
 import '../../models/assessment_record.dart';
 import '../../models/stress_level.dart';
 
@@ -110,45 +110,53 @@ class StressDistributionChart extends StatelessWidget {
       icon: Icons.donut_large_rounded,
       child: Column(
         children: [
-          SizedBox(
-            height: 176,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                PieChart(
-                  PieChartData(
-                    sections: [
-                      for (final level in populated)
-                        PieChartSectionData(
-                          value: counts[level]!.toDouble(),
-                          color: level.color,
-                          title: '',
-                          radius: 31,
-                          borderSide: const BorderSide(
-                            color: Colors.white,
-                            width: 3,
+          Semantics(
+            container: true,
+            label:
+                'Classification distribution. Low ${counts[StressLevel.low]} of ${records.length}; Moderate ${counts[StressLevel.moderate]} of ${records.length}; High ${counts[StressLevel.high]} of ${records.length}.',
+            child: SizedBox(
+              height: 176,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  PieChart(
+                    PieChartData(
+                      sections: [
+                        for (final level in populated)
+                          PieChartSectionData(
+                            value: counts[level]!.toDouble(),
+                            color: level.colorFor(context),
+                            title: '',
+                            radius: 31,
+                            borderSide: BorderSide(
+                              color: Theme.of(context).colorScheme.surface,
+                              width: 3,
+                            ),
                           ),
-                        ),
-                    ],
-                    centerSpaceRadius: 46,
-                    sectionsSpace: 2,
-                    pieTouchData: PieTouchData(enabled: false),
-                  ),
-                  duration: reduceMotion
-                      ? Duration.zero
-                      : const Duration(milliseconds: 420),
-                ),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      '${records.length}',
-                      style: Theme.of(context).textTheme.headlineSmall,
+                      ],
+                      centerSpaceRadius: 46,
+                      sectionsSpace: 2,
+                      pieTouchData: PieTouchData(enabled: false),
                     ),
-                    Text('total', style: Theme.of(context).textTheme.bodySmall),
-                  ],
-                ),
-              ],
+                    duration: reduceMotion
+                        ? Duration.zero
+                        : const Duration(milliseconds: 420),
+                  ),
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '${records.length}',
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                      Text(
+                        'total',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
           for (final level in StressLevel.values)
@@ -186,7 +194,7 @@ class _DistributionLegendRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          Icon(level.icon, size: 19, color: level.color),
+          Icon(level.icon, size: 19, color: level.colorFor(context)),
           const SizedBox(width: 9),
           Expanded(child: Text(level.label)),
           Text('$count'),
@@ -248,7 +256,8 @@ class StressTrendChart extends StatelessWidget {
                   lineTouchData: LineTouchData(
                     handleBuiltInTouches: true,
                     touchTooltipData: LineTouchTooltipData(
-                      getTooltipColor: (_) => AppColors.primaryText,
+                      getTooltipColor: (_) =>
+                          Theme.of(context).colorScheme.inverseSurface,
                       getTooltipItems: (spots) => spots.map((spot) {
                         final index = spot.x.round().clamp(
                           0,
@@ -258,8 +267,10 @@ class StressTrendChart extends StatelessWidget {
                         final date = record.completedAtUtc.toLocal();
                         return LineTooltipItem(
                           '${record.prediction.stressLevel.label}\n${_formatDate(date)} ${_formatTime(date)}',
-                          const TextStyle(
-                            color: Colors.white,
+                          TextStyle(
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onInverseSurface,
                             fontWeight: FontWeight.w600,
                             fontSize: 12,
                           ),
@@ -272,7 +283,11 @@ class StressTrendChart extends StatelessWidget {
                     drawVerticalLine: false,
                     horizontalInterval: 1,
                     getDrawingHorizontalLine: (_) => FlLine(
-                      color: AppColors.mistBlue.withValues(alpha: .75),
+                      color:
+                          Theme.of(
+                            context,
+                          ).extension<StressLensThemeExtension>()?.chartGrid ??
+                          Theme.of(context).colorScheme.outlineVariant,
                       strokeWidth: 1,
                     ),
                   ),
@@ -333,7 +348,7 @@ class StressTrendChart extends StatelessWidget {
                   lineBarsData: [
                     LineChartBarData(
                       spots: spots,
-                      color: AppColors.primary,
+                      color: Theme.of(context).colorScheme.primary,
                       barWidth: 2.5,
                       isCurved: false,
                       dotData: FlDotData(
@@ -346,9 +361,9 @@ class StressTrendChart extends StatelessWidget {
                                   .index];
                           return FlDotCirclePainter(
                             radius: 5,
-                            color: level.color,
+                            color: level.colorFor(context),
                             strokeWidth: 2,
-                            strokeColor: Colors.white,
+                            strokeColor: Theme.of(context).colorScheme.surface,
                           );
                         },
                       ),
@@ -398,10 +413,14 @@ class _AnalyticsCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: AppColors.mistBlue,
+                  color: Theme.of(context).colorScheme.secondaryContainer,
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(icon, color: AppColors.primary, size: 21),
+                child: Icon(
+                  icon,
+                  color: Theme.of(context).colorScheme.primary,
+                  size: 21,
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(

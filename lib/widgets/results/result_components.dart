@@ -188,7 +188,7 @@ class _AssessmentPersistenceCardState extends State<AssessmentPersistenceCard> {
                   : Icons.cloud_sync_outlined,
               color: _saveFailed
                   ? Theme.of(context).colorScheme.error
-                  : AppColors.primary,
+                  : Theme.of(context).colorScheme.primary,
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -247,12 +247,14 @@ class StressClassificationCard extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.all(22),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: level.color.withValues(alpha: .30)),
+          border: Border.all(
+            color: level.colorFor(context).withValues(alpha: .30),
+          ),
           boxShadow: [
             BoxShadow(
-              color: level.color.withValues(alpha: .08),
+              color: level.colorFor(context).withValues(alpha: .08),
               blurRadius: 24,
               offset: const Offset(0, 8),
             ),
@@ -270,10 +272,14 @@ class StressClassificationCard extends StatelessWidget {
                   width: 56,
                   height: 56,
                   decoration: BoxDecoration(
-                    color: level.color.withValues(alpha: .12),
+                    color: level.colorFor(context).withValues(alpha: .12),
                     borderRadius: BorderRadius.circular(19),
                   ),
-                  child: Icon(level.icon, color: level.color, size: 29),
+                  child: Icon(
+                    level.icon,
+                    color: level.colorFor(context),
+                    size: 29,
+                  ),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -283,15 +289,17 @@ class StressClassificationCard extends StatelessWidget {
                       Text(
                         isSimulated ? 'Simulated result' : 'Model prediction',
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: AppColors.primaryText.withValues(alpha: .67),
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: .67),
                         ),
                       ),
                       const SizedBox(height: 3),
                       Text(
                         '${level.label} stress pattern',
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleLarge?.copyWith(color: level.color),
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: level.colorFor(context),
+                        ),
                       ),
                     ],
                   ),
@@ -331,13 +339,19 @@ class StressClassificationCard extends StatelessWidget {
                           height: 39,
                           decoration: BoxDecoration(
                             color: item == level
-                                ? level.color.withValues(alpha: .14 * progress)
-                                : AppColors.background,
+                                ? level
+                                      .colorFor(context)
+                                      .withValues(alpha: .14 * progress)
+                                : Theme.of(context).colorScheme.surface,
                             borderRadius: BorderRadius.circular(13),
                             border: Border.all(
                               color: item == level
-                                  ? level.color.withValues(alpha: progress)
-                                  : AppColors.mistBlue,
+                                  ? level
+                                        .colorFor(context)
+                                        .withValues(alpha: progress)
+                                  : Theme.of(
+                                      context,
+                                    ).colorScheme.outlineVariant,
                               width: item == level ? 1 + (.5 * progress) : 1,
                             ),
                           ),
@@ -346,8 +360,8 @@ class StressClassificationCard extends StatelessWidget {
                               item.label,
                               style: TextStyle(
                                 color: item == level
-                                    ? level.color
-                                    : AppColors.primaryText,
+                                    ? level.colorFor(context)
+                                    : Theme.of(context).colorScheme.onSurface,
                                 fontSize: 12,
                                 fontWeight: item == level
                                     ? FontWeight.w700
@@ -467,8 +481,10 @@ class _DistributionBar extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: progress,
                   minHeight: 9,
-                  color: level.color,
-                  backgroundColor: AppColors.mistBlue.withValues(alpha: .55),
+                  color: level.colorFor(context),
+                  backgroundColor: Theme.of(
+                    context,
+                  ).colorScheme.outlineVariant.withValues(alpha: .55),
                 ),
               ),
             ),
@@ -587,10 +603,10 @@ class WellnessGuidanceCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(
+                Icon(
                   Icons.check_circle_outline_rounded,
                   size: 19,
-                  color: AppColors.primary,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -606,10 +622,10 @@ class WellnessGuidanceCard extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(
+            Icon(
               Icons.info_outline_rounded,
               size: 19,
-              color: AppColors.primary,
+              color: Theme.of(context).colorScheme.primary,
             ),
             const SizedBox(width: 10),
             Expanded(
@@ -639,8 +655,11 @@ class AssessmentSummaryCard extends StatelessWidget {
     icon: Icons.assignment_outlined,
     child: Column(
       children: [
-        _SummaryRow('Age', '${input.age} years'),
-        _SummaryRow('Sex', input.sex),
+        _SummaryRow(
+          'Age',
+          input.age == null ? 'Not supplied' : '${input.age} years',
+        ),
+        _SummaryRow('Sex', input.sex ?? 'Not supplied'),
         _SummaryRow('Units enrolled', '${input.unitsEnrolled} units'),
         _SummaryRow('Current GWA', input.currentGwa.toString()),
         _SummaryRow('Sleep', '${input.sleepHours} hours/night'),
@@ -687,7 +706,11 @@ class _SummaryRow extends StatelessWidget {
     decoration: BoxDecoration(
       border: isLast
           ? null
-          : const Border(bottom: BorderSide(color: AppColors.mistBlue)),
+          : Border(
+              bottom: BorderSide(
+                color: Theme.of(context).colorScheme.outlineVariant,
+              ),
+            ),
     ),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -786,10 +809,14 @@ class _ResultCard extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.mistBlue,
+                  color: Theme.of(context).colorScheme.outlineVariant,
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(icon, size: 21, color: AppColors.primary),
+                child: Icon(
+                  icon,
+                  size: 21,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
               ),
               const SizedBox(width: 11),
               Expanded(

@@ -12,16 +12,17 @@ class WellnessIllustration extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return SizedBox(
       width: compact ? 130 : 176,
       height: compact ? 102 : 134,
       child: CustomPaint(
-        painter: _WellnessIllustrationPainter(),
+        painter: _WellnessIllustrationPainter(accent: colors.primary),
         child: Center(
           child: Icon(
             Icons.self_improvement_rounded,
             size: compact ? 50 : 66,
-            color: AppColors.primaryText,
+            color: colors.onSurface,
           ),
         ),
       ),
@@ -30,6 +31,10 @@ class WellnessIllustration extends StatelessWidget {
 }
 
 class _WellnessIllustrationPainter extends CustomPainter {
+  const _WellnessIllustrationPainter({required this.accent});
+
+  final Color accent;
+
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()..style = PaintingStyle.fill;
@@ -62,7 +67,7 @@ class _WellnessIllustrationPainter extends CustomPainter {
     );
 
     paint
-      ..color = AppColors.primary.withValues(alpha: .45)
+      ..color = accent.withValues(alpha: .45)
       ..strokeWidth = 2
       ..style = PaintingStyle.stroke;
     final arcRect = Rect.fromCircle(center: center, radius: base * .47);

@@ -176,12 +176,16 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
           child: Container(
             padding: const EdgeInsets.fromLTRB(24, 24, 24, 20),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(28),
-              border: Border.all(color: AppColors.mistBlue),
+              border: Border.all(
+                color: Theme.of(context).colorScheme.outlineVariant,
+              ),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primaryText.withValues(alpha: .12),
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onSurface.withValues(alpha: .12),
                   blurRadius: 28,
                   offset: const Offset(0, 12),
                 ),
@@ -195,12 +199,14 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: AppColors.mistBlue.withValues(alpha: .65),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.outlineVariant.withValues(alpha: .65),
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.restart_alt_rounded,
-                    color: AppColors.primary,
+                    color: Theme.of(context).colorScheme.primary,
                   ),
                 ),
                 const SizedBox(height: 18),
@@ -212,7 +218,9 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
                 Text(
                   'Your unfinished answers will be cleared. You can keep them and continue later.',
                   style: Theme.of(dialogContext).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.primaryText.withValues(alpha: .78),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.onSurface.withValues(alpha: .78),
                     height: 1.5,
                   ),
                 ),
@@ -223,8 +231,12 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
                       child: OutlinedButton(
                         onPressed: () => Navigator.pop(dialogContext, false),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.primaryText,
-                          side: const BorderSide(color: AppColors.mistBlue),
+                          foregroundColor: Theme.of(
+                            context,
+                          ).colorScheme.onSurface,
+                          side: BorderSide(
+                            color: Theme.of(context).colorScheme.outlineVariant,
+                          ),
                           minimumSize: const Size.fromHeight(50),
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           shape: RoundedRectangleBorder(
@@ -246,7 +258,9 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
                           backgroundColor: Theme.of(
                             dialogContext,
                           ).colorScheme.error,
-                          foregroundColor: Colors.white,
+                          foregroundColor: Theme.of(
+                            context,
+                          ).colorScheme.onPrimary,
                           minimumSize: const Size.fromHeight(50),
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           shape: RoundedRectangleBorder(
@@ -486,42 +500,47 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
     );
   }
 
-  Widget _wellnessBanner() => Container(
-    padding: const EdgeInsets.fromLTRB(18, 12, 8, 12),
-    decoration: BoxDecoration(
-      gradient: const LinearGradient(
-        colors: [AppColors.primary, Color(0xFF65A99A)],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-      ),
-      borderRadius: BorderRadius.circular(24),
-    ),
-    child: Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'A gentle check-in',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleLarge?.copyWith(color: Colors.white),
-              ),
-              const SizedBox(height: 5),
-              Text(
-                'Take your time. Your answers stay on this device during this session.',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Colors.white.withValues(alpha: .92),
-                ),
-              ),
-            ],
-          ),
+  Widget _wellnessBanner() {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 12, 8, 12),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: dark
+              ? [AppColors.darkHeroStart, AppColors.darkHeroEnd]
+              : [AppColors.primary, const Color(0xFF216A66)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
-        const WellnessIllustration(compact: true),
-      ],
-    ),
-  );
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'A gentle check-in',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(color: Colors.white),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  'Take your time. Your answers stay on this device during this session.',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Colors.white.withValues(alpha: .92),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const WellnessIllustration(compact: true),
+        ],
+      ),
+    );
+  }
 
   Widget _buildCurrentStep() => switch (_step) {
     0 => _aboutYouStep(),
@@ -538,7 +557,7 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
           Text(
             eyebrow.toUpperCase(),
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: AppColors.primary,
+              color: Theme.of(context).colorScheme.primary,
               letterSpacing: 1.1,
               fontWeight: FontWeight.w700,
             ),
@@ -1033,9 +1052,9 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
               selected == null
                   ? 'Not selected'
                   : '${_formatNumber(value)} $unit',
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(color: AppColors.primary),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: Theme.of(context).colorScheme.primary,
+              ),
             ),
           ],
         ),
@@ -1076,7 +1095,7 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
 
   TextStyle? _assessmentInputTextStyle() =>
       Theme.of(context).textTheme.bodyLarge?.copyWith(
-        color: AppColors.primaryText,
+        color: Theme.of(context).colorScheme.onSurface,
         fontSize: 16,
         fontWeight: FontWeight.w500,
       );
@@ -1089,7 +1108,11 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
   }) {
     final outline = OutlineInputBorder(
       borderRadius: BorderRadius.circular(16),
-      borderSide: BorderSide(color: AppColors.mistBlue.withValues(alpha: .82)),
+      borderSide: BorderSide(
+        color: Theme.of(
+          context,
+        ).colorScheme.outlineVariant.withValues(alpha: .82),
+      ),
     );
     return InputDecoration(
       labelText: labelText,
@@ -1097,18 +1120,18 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
       suffixText: suffixText,
       errorText: errorText,
       filled: true,
-      fillColor: const Color(0xFFFBFDFC),
+      fillColor: Theme.of(context).colorScheme.surface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
       labelStyle: TextStyle(
-        color: AppColors.primaryText.withValues(alpha: .72),
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .72),
         fontWeight: FontWeight.w500,
       ),
       hintStyle: TextStyle(
-        color: AppColors.primaryText.withValues(alpha: .42),
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .42),
         fontSize: 14,
       ),
       suffixStyle: TextStyle(
-        color: AppColors.primaryText.withValues(alpha: .62),
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .62),
         fontSize: 13,
         fontWeight: FontWeight.w500,
       ),
@@ -1117,7 +1140,10 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
       disabledBorder: outline,
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        borderSide: BorderSide(
+          color: Theme.of(context).colorScheme.primary,
+          width: 1.5,
+        ),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
@@ -1226,14 +1252,16 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
   Widget _notice(String title, String message, IconData icon) => Container(
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: AppColors.mistBlue.withValues(alpha: .48),
+      color: Theme.of(
+        context,
+      ).colorScheme.outlineVariant.withValues(alpha: .48),
       borderRadius: BorderRadius.circular(20),
-      border: Border.all(color: AppColors.mistBlue),
+      border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
     ),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, color: AppColors.primary),
+        Icon(icon, color: Theme.of(context).colorScheme.primary),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -1288,7 +1316,7 @@ class _ProgressHeader extends StatelessWidget {
               child: Text(
                 'Step ${step + 1} of ${steps.length}',
                 style: theme.textTheme.labelLarge?.copyWith(
-                  color: AppColors.primary,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
               ),
             ),
@@ -1311,8 +1339,8 @@ class _ProgressHeader extends StatelessWidget {
             builder: (context, value, _) => LinearProgressIndicator(
               value: value,
               minHeight: 8,
-              backgroundColor: AppColors.mistBlue,
-              color: AppColors.primary,
+              backgroundColor: Theme.of(context).colorScheme.outlineVariant,
+              color: Theme.of(context).colorScheme.primary,
             ),
           ),
         ),
@@ -1348,10 +1376,14 @@ class _StepCard extends StatelessWidget {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: AppColors.mistBlue,
+                  color: Theme.of(context).colorScheme.outlineVariant,
                   borderRadius: BorderRadius.circular(13),
                 ),
-                child: Icon(icon, size: 20, color: AppColors.primary),
+                child: Icon(
+                  icon,
+                  size: 20,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
               ),
               const SizedBox(width: 11),
               Expanded(
@@ -1399,11 +1431,13 @@ class _ChoiceTile extends StatelessWidget {
         : const Duration(milliseconds: 180),
     decoration: BoxDecoration(
       color: selected
-          ? AppColors.mistBlue.withValues(alpha: .72)
-          : Colors.white,
+          ? Theme.of(context).colorScheme.outlineVariant.withValues(alpha: .72)
+          : Theme.of(context).colorScheme.surface,
       borderRadius: BorderRadius.circular(17),
       border: Border.all(
-        color: selected ? AppColors.primary : AppColors.mistBlue,
+        color: selected
+            ? Theme.of(context).colorScheme.primary
+            : Theme.of(context).colorScheme.outlineVariant,
         width: selected ? 1.6 : 1,
       ),
     ),
@@ -1414,7 +1448,7 @@ class _ChoiceTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
           children: [
-            Icon(icon, color: AppColors.primary),
+            Icon(icon, color: Theme.of(context).colorScheme.primary),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -1429,7 +1463,9 @@ class _ChoiceTile extends StatelessWidget {
               child: Icon(
                 selected ? Icons.check_circle_rounded : Icons.circle_outlined,
                 key: ValueKey(selected),
-                color: selected ? AppColors.primary : AppColors.mistBlue,
+                color: selected
+                    ? Theme.of(context).colorScheme.primary
+                    : Theme.of(context).colorScheme.outlineVariant,
               ),
             ),
           ],
@@ -1461,10 +1497,14 @@ class _RatingChoice extends StatelessWidget {
           : const Duration(milliseconds: 160),
       height: 48,
       decoration: BoxDecoration(
-        color: selected ? AppColors.primary : AppColors.background,
+        color: selected
+            ? Theme.of(context).colorScheme.primary
+            : Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: selected ? AppColors.primary : AppColors.mistBlue,
+          color: selected
+              ? Theme.of(context).colorScheme.primary
+              : Theme.of(context).colorScheme.outlineVariant,
         ),
       ),
       child: InkWell(
@@ -1475,7 +1515,9 @@ class _RatingChoice extends StatelessWidget {
             '$value',
             style: TextStyle(
               fontWeight: FontWeight.w700,
-              color: selected ? Colors.white : AppColors.primaryText,
+              color: selected
+                  ? Theme.of(context).colorScheme.onPrimary
+                  : Theme.of(context).colorScheme.onSurface,
             ),
           ),
         ),

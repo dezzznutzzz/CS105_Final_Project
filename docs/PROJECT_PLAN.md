@@ -16,3 +16,9 @@
 12. **Phase 12 — Final documentation and submission.**
 
 Only the scope explicitly authorized for the current phase should be implemented.
+
+## Phase 10 status
+
+- **Phase 10.1 — CSV batch prediction.** Implemented; owner-reported physical testing is recorded in the phase request.
+- **Phase 10.2 — Model retraining.** Intentionally skipped for the current academic submission because of deadline constraints. No retraining was implemented; it may be revisited later.
+- **Phase 10.3 — Application-wide dark mode and accessibility.** Implemented in code; static analysis passed. Owner physical Android verification remains pending. See `docs/THEME_AND_ACCESSIBILITY.md` and `docs/phases/PHASE_10_3.md`.

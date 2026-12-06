@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../core/theme/app_colors.dart';
-
 class PasswordRequirement {
   const PasswordRequirement({required this.label, required this.isMet});
 
@@ -39,17 +37,20 @@ class PasswordRuleChecklist extends StatelessWidget {
                       key: ValueKey(requirement.isMet),
                       size: 17,
                       color: requirement.isMet
-                          ? AppColors.primary
-                          : AppColors.primaryText.withValues(alpha: .36),
+                          ? Theme.of(context).colorScheme.primary
+                          : Theme.of(context).colorScheme.onSurfaceVariant
+                                .withValues(alpha: .7),
                     ),
                   ),
                   const SizedBox(width: 8),
                   AnimatedDefaultTextStyle(
-                    duration: const Duration(milliseconds: 180),
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 180),
                     style: Theme.of(context).textTheme.bodySmall!.copyWith(
                       color: requirement.isMet
-                          ? AppColors.primary
-                          : AppColors.primaryText.withValues(alpha: .68),
+                          ? Theme.of(context).colorScheme.primary
+                          : Theme.of(context).colorScheme.onSurfaceVariant,
                       fontWeight: requirement.isMet
                           ? FontWeight.w600
                           : FontWeight.normal,

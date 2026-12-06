@@ -22,7 +22,7 @@ class ModelSection extends StatelessWidget {
       Text(
         title,
         style: Theme.of(context).textTheme.titleLarge?.copyWith(
-          color: AppColors.primaryText,
+          color: Theme.of(context).colorScheme.onSurface,
           fontWeight: FontWeight.w600,
           letterSpacing: -.2,
         ),
@@ -32,7 +32,9 @@ class ModelSection extends StatelessWidget {
         Text(
           subtitle!,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: AppColors.primaryText.withValues(alpha: .68),
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: .68),
             height: 1.4,
           ),
         ),
@@ -57,12 +59,14 @@ class ModelSurface extends StatelessWidget {
     width: double.infinity,
     padding: padding,
     decoration: BoxDecoration(
-      color: Colors.white,
+      color: Theme.of(context).colorScheme.surface,
       borderRadius: BorderRadius.circular(24),
-      border: Border.all(color: AppColors.mistBlue),
+      border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       boxShadow: [
         BoxShadow(
-          color: AppColors.primaryText.withValues(alpha: .035),
+          color: Theme.of(
+            context,
+          ).colorScheme.onSurface.withValues(alpha: .035),
           blurRadius: 18,
           offset: const Offset(0, 6),
         ),
@@ -89,7 +93,7 @@ class ModelFact extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 21, color: AppColors.primary),
+        Icon(icon, size: 21, color: Theme.of(context).colorScheme.primary),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -98,7 +102,7 @@ class ModelFact extends StatelessWidget {
               Text(
                 title,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: AppColors.primaryText,
+                  color: Theme.of(context).colorScheme.onSurface,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -145,14 +149,14 @@ class AnimatedMetricRing extends StatelessWidget {
                 CircularProgressIndicator(
                   value: progress,
                   strokeWidth: 8,
-                  backgroundColor: AppColors.background,
-                  color: AppColors.primary,
+                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
                 Text(
                   '${(progress * 100).toStringAsFixed(decimalPlaces)}%',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
-                    color: AppColors.primaryText,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
               ],
@@ -164,7 +168,7 @@ class AnimatedMetricRing extends StatelessWidget {
           label,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.labelLarge?.copyWith(
-            color: AppColors.primaryText,
+            color: Theme.of(context).colorScheme.onSurface,
             letterSpacing: .1,
           ),
         ),
@@ -199,7 +203,7 @@ class MetricBar extends StatelessWidget {
                 label,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: AppColors.primaryText,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
             ),
@@ -207,7 +211,7 @@ class MetricBar extends StatelessWidget {
               valueLabel ?? '${(value * 100).toStringAsFixed(2)}%',
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
                 fontWeight: FontWeight.w700,
-                color: AppColors.primary,
+                color: Theme.of(context).colorScheme.primary,
               ),
             ),
           ],
@@ -223,8 +227,8 @@ class MetricBar extends StatelessWidget {
             value: current,
             minHeight: 7,
             borderRadius: BorderRadius.circular(8),
-            backgroundColor: AppColors.background,
-            color: AppColors.primary,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            color: Theme.of(context).colorScheme.primary,
           ),
         ),
       ],
@@ -277,8 +281,8 @@ class PermutationImportanceBar extends StatelessWidget {
             value: progress,
             minHeight: 6,
             borderRadius: BorderRadius.circular(8),
-            backgroundColor: AppColors.background,
-            color: AppColors.primary,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            color: Theme.of(context).colorScheme.primary,
           ),
         ),
       ],
@@ -321,11 +325,11 @@ class AlgorithmInfoCard extends StatelessWidget {
             opacity: .25 + progress * .75,
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Theme.of(context).colorScheme.surface,
                 borderRadius: radius,
                 border: Border.all(
                   color: Color.lerp(
-                    AppColors.mistBlue,
+                    Theme.of(context).colorScheme.outlineVariant,
                     AppColors.secondary,
                     progress,
                   )!,
@@ -333,12 +337,16 @@ class AlgorithmInfoCard extends StatelessWidget {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.primary.withValues(alpha: progress * .15),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.primary.withValues(alpha: progress * .15),
                     blurRadius: 12 + progress * 16,
                     offset: Offset(0, 5 + progress * 3),
                   ),
                   BoxShadow(
-                    color: AppColors.primaryText.withValues(alpha: .035),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.onSurface.withValues(alpha: .035),
                     blurRadius: 18,
                     offset: const Offset(0, 6),
                   ),
@@ -360,9 +368,10 @@ class AlgorithmInfoCard extends StatelessWidget {
                                 'ESTIMATOR  /  ${order.toString().padLeft(2, '0')}',
                                 style: Theme.of(context).textTheme.labelSmall
                                     ?.copyWith(
-                                      color: AppColors.primary.withValues(
-                                        alpha: .78,
-                                      ),
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .primary
+                                          .withValues(alpha: .78),
                                       fontFamily: 'monospace',
                                       letterSpacing: .8,
                                       fontWeight: FontWeight.w700,
@@ -373,7 +382,9 @@ class AlgorithmInfoCard extends StatelessWidget {
                                 name,
                                 style: Theme.of(context).textTheme.titleMedium
                                     ?.copyWith(
-                                      color: AppColors.primaryText,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onSurface,
                                       fontWeight: FontWeight.w700,
                                     ),
                               ),
@@ -388,7 +399,9 @@ class AlgorithmInfoCard extends StatelessWidget {
                     Text(
                       description,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.primaryText.withValues(alpha: .78),
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: .78),
                         height: 1.45,
                       ),
                     ),
@@ -400,16 +413,22 @@ class AlgorithmInfoCard extends StatelessWidget {
                         vertical: 9,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.fieldBackground,
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.surfaceContainerHighest,
                         borderRadius: BorderRadius.circular(13),
                         border: Border.all(
-                          color: AppColors.mistBlue.withValues(alpha: .8),
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.outlineVariant.withValues(alpha: .8),
                         ),
                       ),
                       child: Text(
                         settings,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.primaryText.withValues(alpha: .82),
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: .82),
                           height: 1.4,
                         ),
                       ),
@@ -423,8 +442,10 @@ class AlgorithmInfoCard extends StatelessWidget {
                             child: LinearProgressIndicator(
                               value: progress,
                               minHeight: 3,
-                              backgroundColor: AppColors.mistBlue,
-                              color: AppColors.primary,
+                              backgroundColor: Theme.of(
+                                context,
+                              ).colorScheme.secondaryContainer,
+                              color: Theme.of(context).colorScheme.primary,
                             ),
                           ),
                         ),
@@ -433,7 +454,9 @@ class AlgorithmInfoCard extends StatelessWidget {
                           'VOTE INPUT',
                           style: Theme.of(context).textTheme.labelSmall
                               ?.copyWith(
-                                color: AppColors.primary.withValues(alpha: .78),
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.primary.withValues(alpha: .78),
                                 fontFamily: 'monospace',
                                 letterSpacing: .5,
                                 fontWeight: FontWeight.w700,
@@ -467,7 +490,11 @@ class _EstimatorGlyph extends StatelessWidget {
       children: [
         CustomPaint(
           size: const Size.square(58),
-          painter: _EstimatorNetworkPainter(progress: progress),
+          painter: _EstimatorNetworkPainter(
+            progress: progress,
+            primary: Theme.of(context).colorScheme.primary,
+            secondary: Theme.of(context).colorScheme.secondary,
+          ),
         ),
         Transform.scale(
           scale: .78 + progress * .22,
@@ -475,16 +502,22 @@ class _EstimatorGlyph extends StatelessWidget {
             width: 34,
             height: 34,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surface,
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primary.withValues(alpha: progress * .18),
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.primary.withValues(alpha: progress * .18),
                   blurRadius: 10,
                 ),
               ],
             ),
-            child: Icon(icon, color: AppColors.primary, size: 19),
+            child: Icon(
+              icon,
+              color: Theme.of(context).colorScheme.primary,
+              size: 19,
+            ),
           ),
         ),
       ],
@@ -493,9 +526,15 @@ class _EstimatorGlyph extends StatelessWidget {
 }
 
 class _EstimatorNetworkPainter extends CustomPainter {
-  const _EstimatorNetworkPainter({required this.progress});
+  const _EstimatorNetworkPainter({
+    required this.progress,
+    required this.primary,
+    required this.secondary,
+  });
 
   final double progress;
+  final Color primary;
+  final Color secondary;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -506,7 +545,7 @@ class _EstimatorNetworkPainter extends CustomPainter {
       return center + Offset(math.cos(angle), math.sin(angle)) * radius;
     });
     final linePaint = Paint()
-      ..color = AppColors.primary.withValues(alpha: .42 * progress)
+      ..color = primary.withValues(alpha: .42 * progress)
       ..strokeWidth = 1.8
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
@@ -527,14 +566,14 @@ class _EstimatorNetworkPainter extends CustomPainter {
       canvas.drawCircle(
         node,
         3.2 * progress,
-        Paint()..color = AppColors.secondary.withValues(alpha: progress),
+        Paint()..color = secondary.withValues(alpha: progress),
       );
     }
     canvas.drawCircle(
       center,
       radius + 3,
       Paint()
-        ..color = AppColors.primary.withValues(alpha: .12 * progress)
+        ..color = primary.withValues(alpha: .12 * progress)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.2,
     );
@@ -542,5 +581,7 @@ class _EstimatorNetworkPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EstimatorNetworkPainter oldDelegate) =>
-      oldDelegate.progress != progress;
+      oldDelegate.progress != progress ||
+      oldDelegate.primary != primary ||
+      oldDelegate.secondary != secondary;
 }

@@ -20,6 +20,18 @@
 - Added animated signup password checks, confirmation-match feedback, oversized bottom background circles, and the “John Doe” name hint.
 # Changelog
 
+## Phase 10.3 — Application-wide dark mode and accessibility
+
+- Added persistent Light, Dark, and System appearance preferences, a premium Profile appearance selector, centralized Material 3 dark colors, and active Android status/navigation bar styling.
+- Updated major assessment, result, history/chart, About Model, authentication, profile, navigation, and CSV batch surfaces to follow semantic theme colors; made stress-class and explanation colors theme-aware.
+- Added a dark Android night launch background and reduced-motion-aware theme/selection transitions. No model, authentication, storage, sync, or batch prediction behavior was changed.
+- Phase 10.2 model retraining is intentionally skipped for this submission because of deadline constraints.
+
+## Phase 10.1 — CSV batch prediction
+
+- Added an offline dashboard entry and four-stage CSV batch workflow with bounded import, schema/range validation, preview, explicit invalid-row skipping, sequential ONNX inference, progress/cancellation, per-row result details, searchable/filterable results, distribution analytics, synthetic template saving, and machine-readable CSV export.
+- Kept batch data in memory and outside personal history, dashboard totals, and Firestore. Added `csv` and `file_picker` dependencies. Android device verification remains pending.
+
 ## Phase 9.3
 
 - Added sequential ONNX reference-value occlusion for individual assessment explanations and retry/persistence through the existing local record, with owner-scoped explanation-only Firestore updates.

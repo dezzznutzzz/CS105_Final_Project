@@ -50,3 +50,12 @@ Phase 9.2 — Actual ONNX model integration.
 - Confirmed graph Imputer uses NaN as missing sentinel and embeds fitted values; Scaler is also embedded. Dart feature engineering mirrors the Python source and does not impute or scale.
 - The metadata reports 69.77% accuracy and 70.29% macro F1. Conversion agreement/difference are ML-team reported only, not independently verified. No reference prediction vectors are present.
 - `dart format lib` and `flutter analyze` results are recorded in `docs/TESTING.md`. Automated tests, build, app launch, device checks, Firebase changes, and Git operations were not performed. Android inference and numerical equivalence remain pending owner testing.
+
+## Phase 10.1 — CSV batch prediction
+
+AI authored the local CSV import/parser/validator, synthetic template and CSV export, route-only batch models/results, sequential baseline-only ONNX batch service with a shared-session lock and cooperative cancellation, dashboard entry card, four-stage import/preview/process/results UI, analytics/search/filters/details, and the requested documentation. Added `csv 8.0.0` and `file_picker 13.4.1`; `flutter pub get` passed. `dart format` passed for changed Dart files and `flutter analyze --no-pub` passed with no issues. Automated tests were explicitly not run. No APK build, app launch, emulator/device inspection, or physical-phone check was performed. The project owner must verify actual picker/save, model inference, cancellation, edge-case CSV validation, results/export, and small-screen behavior on Android. No owner-authored code contribution or completed test is claimed.
+
+
+## Phase 10.3 — dark mode and accessibility
+
+Added Material 3 light/dark palettes, device-local Light/Dark/System preference, startup loading, Profile appearance selection, and theme-aware application surfaces and stress/chart semantics. Android status/navigation bars and a night launch color now follow the selected/system theme. Phase 10.2 retraining was intentionally skipped because of submission deadline constraints. dart format lib and lutter analyze --no-pub passed. Tests, build, app launch, and device checks were not run; Android acceptance remains owner work. Limitations and checklist: docs/THEME_AND_ACCESSIBILITY.md.

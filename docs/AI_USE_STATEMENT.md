@@ -22,3 +22,12 @@ AI authored the SQLite models/service, UID-scoped assessment repository and Fire
 AI assistance authored the reference-value occlusion service, explanation data model and persistence, contribution visualization/retry, simple answer-based wellness suggestion rules, Profile navigation and About Model presentation, viewport/reduced-motion animation utilities, Firestore rules-source updates, and the Phase 9.3 model/phase documentation. The project owner reports Android Low, Moderate, and High scenarios from the prior phase; they were not repeated here. Formatting and whole-project analysis passed. Automated tests, build, app launch, device testing, Firestore deployment, and Git operations were not performed. Source-artifact gaps and limits are recorded in `docs/MODEL_CARD.md`.
 
 For the Phase 9.3 supplementary update, the project owner provided details verified by the ML team against its final notebook, saved execution outputs, dataset, and model metadata. AI encoded those supplied values in `ModelTrainingInfo` and updated the About Model screen and documentation. The notebook and CSV were not in the local workspace, and AI does not claim to have independently inspected them.
+
+## Phase 10.1 — CSV batch prediction
+
+AI authored the batch feature's application code and requested documentation from the project owner's detailed brief. This includes CSV parsing/validation, file picker and save integration, synthetic template, batch models, shared-lock sequential baseline ONNX inference, progress/cancellation, dashboard launch, preview/results/detail UI, analytics, and export sanitization. The project owner is responsible for understanding and manually testing the feature on Android. `flutter pub get`, Dart formatting, and whole-project static analysis passed. Automated tests, Android build/launch, and device testing were not performed; no owner source-code contribution is claimed for this phase.
+
+
+## Phase 10.3
+
+AI authored the theme/controller/preference implementation, Profile appearance UI, accessibility-related theme adaptations, Android night launch color, and requested documentation based on the project owner's instructions. The owner is responsible for understanding and physical testing. Formatting and static analysis passed; no tests, build, launch, or device verification were performed. No full WCAG conformance claim is made. Phase 10.2 retraining was intentionally skipped.

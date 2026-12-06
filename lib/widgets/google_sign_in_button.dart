@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../core/theme/app_colors.dart';
-
 class GoogleSignInButton extends StatelessWidget {
   const GoogleSignInButton({
     super.key,
@@ -14,15 +12,16 @@ class GoogleSignInButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return SizedBox(
       width: double.infinity,
       height: 52,
       child: OutlinedButton(
         onPressed: isLoading ? null : onPressed,
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.primaryText,
-          backgroundColor: Colors.white,
-          side: const BorderSide(color: AppColors.mistBlue),
+          foregroundColor: colors.onSurface,
+          backgroundColor: colors.surface,
+          side: BorderSide(color: colors.outlineVariant),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
@@ -48,7 +47,7 @@ class GoogleSignInButton extends StatelessWidget {
                   Text(
                     'Continue with Google',
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: AppColors.primaryText,
+                      color: colors.onSurface,
                       fontWeight: FontWeight.w600,
                     ),
                   ),

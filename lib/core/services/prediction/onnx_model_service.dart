@@ -296,6 +296,12 @@ class OnnxModelService {
     }
   }
 
+  /// Loads and validates the shared session before a batch begins.
+  Future<void> prepare() async {
+    await metadata;
+    await _session();
+  }
+
   bool _allowsNaN(String feature) =>
       feature == 'resting_heart_rate' ||
       feature == 'weekly_exercise_min' ||

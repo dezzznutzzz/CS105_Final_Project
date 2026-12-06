@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../core/theme/app_colors.dart';
-
 class AuthTextField extends StatelessWidget {
   const AuthTextField({
     super.key,
@@ -50,11 +48,11 @@ class AuthTextField extends StatelessWidget {
           controller: controller,
           decoration: InputDecoration(
             filled: true,
-            fillColor: AppColors.fieldBackground,
+            fillColor: Theme.of(context).inputDecorationTheme.fillColor,
             hintText: hintText,
             prefixIcon: Icon(
               prefixIcon,
-              color: AppColors.primaryText.withValues(alpha: .68),
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
             suffixIcon: onToggleObscure == null
                 ? null

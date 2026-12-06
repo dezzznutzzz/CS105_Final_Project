@@ -50,3 +50,20 @@ Firebase Authentication and Cloud Firestore are isolated in services. SQLite is 
 - Retry updates only the model explanation in local history. With sync consent, the repository syncs that explanation field to the owner’s Firestore record. `firestore.rules` validates the explanation structure and allows no other content update to an existing assessment. The owner must publish and verify the rules.
 - `AboutModelScreen` owns the model explainer presentation. `RevealOnScroll` uses the screen's scroll controller, one-time viewport checks, and reduced-motion preference. No animation package was added.
 - `ModelTrainingInfo` is a typed, supplementary constant model for notebook/dataset facts supplied by the project owner after ML-team inspection. Runtime inference contracts and evaluation metrics continue to come from `model_metadata_final.json`; the ONNX model and source metadata JSON are unchanged. `assets/models/ml_utils_final.py` is not listed as a Flutter asset.
+
+## Phase 10.1 CSV batch flow
+
+- Dashboard launches a full-screen batch route without changing bottom navigation.
+- `CsvImportService` selects and decodes bounded CSV files, normalizes and checks headers, and creates immutable row inputs with row-level issues.
+- `BatchPredictionService` holds an `OnnxPredictionService` batch token, warms the shared session once, then performs sequential baseline-only inference. The token prevents personal assessment or explanation inference from overlapping the batch.
+- Batch result models and screens remain route-memory-only. They do not use `AssessmentRepository`, SQLite, dashboard aggregates, or Firestore.
+- `CsvExportService` saves templates/results through the platform document picker and CSV encoder. Result exports omit submitted assessment answers.
+- `AssessmentInput.age` and `sex` are nullable contextual fields so batch imports do not fabricate them. Personal assessment still supplies both; model feature engineering excludes them.
+- The schema, validation, inference, result, and export contract is detailed in `docs/BATCH_PREDICTION.md`.
+
+## Phase 10.3 appearance preferences
+
+- `main.dart` initializes Firebase as before, loads the device-local `ThemeMode`, and launches `StressLensApp`; `app.dart` owns `MaterialApp`, both theme definitions, the animated theme transition, and the `ThemeControllerScope`.
+- `ThemePreferenceService` reads/writes the `appearance_theme_mode` SharedPreferences value. `ThemeController` updates the in-memory mode immediately and persists it; failures retain the current in-memory choice and loading falls back to System.
+- `AppTheme` and `StressLensThemeExtension` centralize Material 3 colors, surfaces, status/chart colors, contribution indicators, and themed stress classes. Profile Appearance selects Light, Dark, or System without adding a navigation tab.
+- Appearance remains device-local and is not stored in Firebase/Firestore. See `docs/THEME_AND_ACCESSIBILITY.md` for coverage and known limitations.

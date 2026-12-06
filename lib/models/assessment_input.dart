@@ -2,8 +2,8 @@
 /// This model deliberately contains no prediction output or preprocessing.
 class AssessmentInput {
   const AssessmentInput({
-    required this.age,
-    required this.sex,
+    this.age,
+    this.sex,
     required this.unitsEnrolled,
     required this.currentGwa,
     required this.sleepHours,
@@ -16,8 +16,8 @@ class AssessmentInput {
     required this.financialWorryRating,
   });
 
-  final int age;
-  final String sex;
+  final int? age;
+  final String? sex;
   final int unitsEnrolled;
   final double currentGwa;
   final double sleepHours;
@@ -31,8 +31,8 @@ class AssessmentInput {
 
   factory AssessmentInput.fromRawFeatureMap(Map<String, dynamic> map) =>
       AssessmentInput(
-        age: (map['age'] as num).toInt(),
-        sex: map['sex'] as String,
+        age: (map['age'] as num?)?.toInt(),
+        sex: map['sex'] as String?,
         unitsEnrolled: (map['units_enrolled'] as num).toInt(),
         currentGwa: (map['current_gwa'] as num).toDouble(),
         sleepHours: (map['sleep_hours'] as num).toDouble(),

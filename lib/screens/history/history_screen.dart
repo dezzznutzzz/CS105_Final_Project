@@ -355,10 +355,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
                             selected: _filter == filter,
                             onSelected: () => setState(() => _filter = filter),
                             color: switch (filter) {
-                              _HistoryFilter.low => StressLevel.low.color,
+                              _HistoryFilter.low => StressLevel.low.colorFor(
+                                context,
+                              ),
                               _HistoryFilter.moderate =>
-                                StressLevel.moderate.color,
-                              _HistoryFilter.high => StressLevel.high.color,
+                                StressLevel.moderate.colorFor(context),
+                              _HistoryFilter.high => StressLevel.high.colorFor(
+                                context,
+                              ),
                               _ => null,
                             },
                           ),
