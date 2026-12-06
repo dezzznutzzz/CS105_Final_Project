@@ -56,7 +56,7 @@ class _AssessmentBannerState extends State<AssessmentBanner>
           colors: dark
               ? [AppColors.darkHeroStart, AppColors.darkHeroEnd]
               : [AppColors.primary, const Color(0xFF216A66)],
-          stops: [0, .68, 1],
+          stops: [0, 1],
         ),
         borderRadius: BorderRadius.circular(28),
         boxShadow: [
@@ -123,8 +123,24 @@ class _AssessmentBannerState extends State<AssessmentBanner>
                         ),
                       ),
                       const SizedBox(height: 16),
-                      FilledButton.tonalIcon(
+                      FilledButton.icon(
                         onPressed: widget.onStart,
+                        style: FilledButton.styleFrom(
+                          backgroundColor: dark
+                              ? colors.primary
+                              : colors.surface,
+                          foregroundColor: dark
+                              ? colors.onPrimary
+                              : colors.primary,
+                          minimumSize: const Size(48, 48),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                        ),
                         icon: const Icon(Icons.arrow_forward_rounded),
                         label: const Text('Start assessment'),
                       ),

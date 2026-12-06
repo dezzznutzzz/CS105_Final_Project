@@ -1,4 +1,4 @@
-﻿# Testing and verification
+# Testing and verification
 
 ## Environment inspection
 
@@ -89,3 +89,12 @@ Phase 3: `dart format lib test` passed (18 files); `flutter analyze` passed. No 
 - Automated tests, APK build, app launch, emulator/device checks, and physical-phone verification were not run as requested. Full WCAG conformance was not measured and is not claimed.
 - Manual Android acceptance: confirm saved Light/Dark/System selection after force-stop/restart and sign-out; ensure System follows Android setting changes; inspect both status/navigation bars and native splash/keyboard; check profile selector on narrow width and large text; inspect auth, five assessment steps, dialogs, results, history/detail, charts, About Model, batch import/results and system picker; verify stress labels remain visible without color; enable Android Remove animations and review key transitions; check contrast/readability and overflow at increased system font sizes.
 
+
+
+## Phase 10.4 verification
+
+- `flutter pub get` passed and resolved `flutter_launcher_icons 0.14.4`.
+- The configured `dart run flutter_launcher_icons` and `flutter pub run flutter_launcher_icons` commands were attempted but stalled without output. The Android launcher/splash resources were generated from the logo sources with Windows drawing tools and visually inspected.
+- `dart format lib` passed (83 files, 0 changed); `flutter analyze --no-pub` passed with no issues.
+- Automated tests, Android build, app launch, Android device/emulator checks, and Git operations were not run.
+- Owner Android checklist: confirm StressLens label and icon in launcher/app info/recent apps; inspect adaptive circle/square and themed icon where supported; inspect splash on API <31 and API 31+ under light and dark system appearance; confirm transition into the existing Flutter intro.

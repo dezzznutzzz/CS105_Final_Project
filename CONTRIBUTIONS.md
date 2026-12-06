@@ -1,4 +1,4 @@
-﻿# Contributions
+# Contributions
 
 ## Project owner — Dezzryl Violata
 
@@ -31,3 +31,6 @@ For Phase 10.1, AI authored the CSV batch import, validation, template/export, i
 
 
 For Phase 10.3, AI authored the Light/Dark/System theme support, SharedPreferences service and controller, profile appearance sheet/previews, app-wide theme adaptations, dark Android launch resource, and requested documentation. The project owner supplied the brief and remains responsible for Android acceptance testing. No project-member-authored Phase 10.3 code or device verification is claimed. Phase 10.2 model retraining was intentionally skipped and is not implemented.
+
+
+For Phase 10.4, AI authored the logo raster assets from the existing Material wellness glyph, Android density/adaptive/themed icon resources, Android light/dark native splash resources, and visible app-name updates for existing target-platform surfaces. The project owner supplied the branding requirements and remains responsible for Android visual acceptance. No manual device testing or student-authored code is claimed for this phase.

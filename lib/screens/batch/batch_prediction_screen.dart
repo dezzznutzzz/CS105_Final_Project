@@ -663,7 +663,7 @@ class _BatchPredictionScreenState extends State<BatchPredictionScreen> {
         width: double.infinity,
         padding: padding ?? const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(22),
           border: Border.all(
             color: Theme.of(context).colorScheme.outlineVariant,

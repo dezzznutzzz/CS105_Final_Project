@@ -1,4 +1,4 @@
-﻿# Changelog
+# Changelog
 
 ## Phase 7
 
@@ -66,3 +66,10 @@
 - Integrated the provided ONNX artifact through `flutter_onnxruntime` for on-device CPU inference.
 - Added the locally inspected named feature input/output contract, Python-matched feature engineering, embedded NaN-sentinel imputer/scaler use, probability checks, and non-simulated result persistence via the existing Phase 8 repository.
 - Added the Android model keep rule and model metadata/reference documentation. Dependency resolution, formatting, and static analysis passed; no Android inference is claimed.
+
+
+## Phase 10.4 — final application branding
+
+- Reused the existing Flutter Material `self_improvement_rounded` logo in high-resolution launcher and splash raster assets; added standard density icons, Android adaptive and monochrome layers, and Android 12+ splash resources.
+- Changed visible application names to StressLens on Android and existing iOS, macOS, web, Linux, and Windows display surfaces where present. Android application ID and Firebase settings were preserved.
+- Added the `flutter_launcher_icons` dev dependency/config. Dependency resolution passed; generator execution stalled in the current shell, so equivalent Android resources were created and inspected directly. Static analysis/formatting and Android execution remain unverified.

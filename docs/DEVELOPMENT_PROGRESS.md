@@ -1,8 +1,8 @@
-﻿# Development progress
+# Development progress
 
 ## Current phase
 
-Phase 9.2 — Actual ONNX model integration.
+Phase 10.4 — Final application branding.
 
 ## Completed
 
@@ -59,3 +59,11 @@ AI authored the local CSV import/parser/validator, synthetic template and CSV ex
 ## Phase 10.3 — dark mode and accessibility
 
 Added Material 3 light/dark palettes, device-local Light/Dark/System preference, startup loading, Profile appearance selection, and theme-aware application surfaces and stress/chart semantics. Android status/navigation bars and a night launch color now follow the selected/system theme. Phase 10.2 retraining was intentionally skipped because of submission deadline constraints. dart format lib and lutter analyze --no-pub passed. Tests, build, app launch, and device checks were not run; Android acceptance remains owner work. Limitations and checklist: docs/THEME_AND_ACCESSIBILITY.md.
+
+
+## Phase 10.4 implementation record
+
+- Reused the existing wellness Material icon for high-resolution launcher, adaptive, monochrome, and native splash art. Updated Android name resources and visible platform labels; Android application ID remains `com.example.final_project`.
+- Added separate light/dark Android 12+ splash themes and logo-backed pre-12 launch layers that match the existing intro colors. The animated Flutter intro and tagline are unchanged.
+- `flutter pub get`, `dart format lib` (83 files, 0 changed), and `flutter analyze --no-pub` passed. Launcher-generator execution stalled without output; assets/resources were generated directly. No tests, build, app launch, or device check was done.
+- Android visual acceptance remains with the project owner. Phase 11 has not started.

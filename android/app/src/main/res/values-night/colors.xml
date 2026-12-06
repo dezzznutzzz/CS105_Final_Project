@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="stresslens_launch_teal">#101C1E</color>
+    <color name="stresslens_launch_teal">#203D40</color>
+    <color name="stresslens_splash_icon_background">#DCEBEF</color>
 </resources>

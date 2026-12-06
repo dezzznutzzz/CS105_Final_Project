@@ -1,4 +1,4 @@
-﻿# AI prompt log
+# AI prompt log
 
 ## Phase 1
 
@@ -47,3 +47,9 @@ Phase 10.1 assistance: AI inspected the existing validation ranges, feature engi
 The project owner requested persistent Light/Dark/System Material 3 themes, a Profile appearance selector, application-wide theme adaptations, semantic chart/status colors, reduced-motion and accessibility improvements, Android system appearance, documentation, formatting and static analysis. Automated tests, build, app launch, emulator/device checks, and Git operations were prohibited. Phase 10.2 retraining was explicitly deferred.
 
 AI inspected the existing theme, app root, profile, screens/widgets, charts, animations, dependencies, Android launch resources, and project documentation. AI added SharedPreferences-backed theme initialization/control, Material 3 themes and extension, Profile preview UI, theme adaptations, Android night launch color, and requested docs. Formatting and static analysis passed. No app/device testing or retraining was performed.
+
+
+## Phase 10.4
+
+- **User prompt:** Requested final app display-name branding, reuse of the existing logo in Android launcher/native splash, light/dark splash compatibility, documentation, dependency resolution, formatting and static analysis. Automated tests, app launch/build, device checks, and Git operations were prohibited.
+- **Assistance:** AI inspected the existing Flutter logo, platform launch resources and current Android identifier. AI created the rasterized existing glyph, standard/adaptive/monochrome icons, native splash resources, cross-platform visible display-name updates, and documentation updates. `flutter pub get` passed. `dart run flutter_launcher_icons` and `dart --version` stalled without output, so the equivalent resources were made with local drawing tools. `dart format lib` passed (83 files, 0 changed) and `flutter analyze --no-pub` passed with no issues. No tests, build, app/device checks, or Git operations were performed.
